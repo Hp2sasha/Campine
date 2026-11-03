@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="no-js">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.className = "js";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>گالری تصاویر | باغ نارنج</title>
   <meta name="description" content="تصاویر حیاط، سالن سنتی، آشپزخانه و غذاهای باغ نارنج — عکس‌های واقعی از روزهای معمولی رستوران.">
@@ -13,7 +12,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:title" content="گالری تصاویر | باغ نارنج">
   <meta property="og:description" content="تصاویر حیاط، سالن سنتی، آشپزخانه و غذاهای باغ نارنج — عکس‌های واقعی از روزهای معمولی رستوران.">
-  <meta property="og:image" content="https://baghenaranj.example/assets/img/og.jpg">
+  <meta property="og:image" content="assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +27,7 @@
     "description": "کافه‌رستوران سنتی ایرانی با غذاهای خانگی، حیاط نارنج و چای سنتی.",
     "servesCuisine": "Persian",
     "priceRange": "$$",
-    "image": "https://baghenaranj.example/assets/img/hero.webp",
+    "image": "assets/img/hero.jpg",
     "telephone": "+982188776655",
     "address": {
       "@type": "PostalAddress",
@@ -42,6 +41,7 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
   <header class="site-header">
@@ -65,6 +65,7 @@
         <a href="menu.html" data-nav="menu">منو</a>
         <a href="gallery.html" data-nav="gallery" aria-current="page">گالری</a>
         <a href="about.html" data-nav="about">درباره ما</a>
+        <a href="careers.html" data-nav="careers">رزومه‌ها</a>
         <a href="contact.html" data-nav="contact">تماس و رزرو</a>
       </nav>
 
@@ -89,6 +90,8 @@
     <a href="menu.html">منو <span>غذاهای خانگی</span></a>
     <a href="gallery.html">گالری <span>تصاویر فضا</span></a>
     <a href="about.html">درباره ما <span>قصهٔ ما</span></a>
+    <a href="careers.html">رزومه‌ها <span>کارتابل رزومه</span></a>
+    <a href="downloads.html">دانلودها <span>کارت ویزیت</span></a>
     <a href="contact.html">تماس و رزرو <span>نشانی و ساعت</span></a>
     <a class="btn btn--terra" href="contact.html#reserve">رزرو میز</a>
   </div>
@@ -120,52 +123,52 @@
         </div>
 
         <div class="gallery">
-          <figure class="gallery__item gallery__item--wide" tabindex="0" role="button"> data-cat="space" data-reveal="zoom">
+          <figure class="gallery__item gallery__item--wide" data-cat="space" data-reveal="zoom">
             <img src="assets/img/hero.webp" alt="حیاط باغ نارنج با میز چیده‌شده و سماور مسی در نور عصر" width="1600" height="873" loading="lazy" data-full="assets/img/hero.webp">
             <figcaption>حیاط مرکزی، ساعت ۶ عصر</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sq" tabindex="0" role="button"> data-cat="food" data-reveal="zoom" data-reveal-delay="1">
+          <figure class="gallery__item gallery__item--sq" data-cat="food" data-reveal="zoom" data-reveal-delay="1">
             <img src="assets/img/dish-1.webp" alt="تهچین زعفرانی در ظرف مسی" width="1000" height="545" loading="lazy" data-full="assets/img/dish-1.webp">
             <figcaption>تهچین تازه از تنور</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--tall" tabindex="0" role="button"> data-cat="space" data-reveal="zoom" data-reveal-delay="1">
+          <figure class="gallery__item gallery__item--tall" data-cat="space" data-reveal="zoom" data-reveal-delay="1">
             <img src="assets/img/courtyard-night.webp" alt="حیاط باغ نارنج در شب با حوض و چراغ‌های آویز" width="1200" height="655" loading="lazy" data-full="assets/img/courtyard-night.webp">
             <figcaption>حیاط بعد از غروب</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sq" tabindex="0" role="button"> data-cat="food" data-reveal="zoom" data-reveal-delay="2">
+          <figure class="gallery__item gallery__item--sq" data-cat="food" data-reveal="zoom" data-reveal-delay="2">
             <img src="assets/img/dish-2.webp" alt="خورش قورمه‌سبزی در کاسهٔ سفالی" width="1000" height="545" loading="lazy" data-full="assets/img/dish-2.webp">
             <figcaption>قورمه‌سبزی، چهار ساعت روی شعلهٔ کم</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sm" tabindex="0" role="button"> data-cat="detail" data-reveal="zoom" data-reveal-delay="3">
+          <figure class="gallery__item gallery__item--sm" data-cat="detail" data-reveal="zoom" data-reveal-delay="3">
             <img src="assets/img/tea.webp" alt="سماور مسی و دو استکان چای با نبات" width="1000" height="545" loading="lazy" data-full="assets/img/tea.webp">
             <figcaption>چای هیزمی</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sq" tabindex="0" role="button"> data-cat="space" data-reveal="zoom">
+          <figure class="gallery__item gallery__item--sq" data-cat="space" data-reveal="zoom">
             <img src="assets/img/interior.webp" alt="سالن سنتی با طاق‌های آجری و چراغ‌های برنجی" width="1200" height="655" loading="lazy" data-full="assets/img/interior.webp">
             <figcaption>سالن سنتی</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sm" tabindex="0" role="button"> data-cat="detail" data-reveal="zoom" data-reveal-delay="1">
+          <figure class="gallery__item gallery__item--sm" data-cat="detail" data-reveal="zoom" data-reveal-delay="1">
             <img src="assets/img/bread.webp" alt="نان تازه از تنور سنگی" width="1000" height="545" loading="lazy" data-full="assets/img/bread.webp">
             <figcaption>نان از تنور سنگی، هر دو ساعت</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sq" tabindex="0" role="button"> data-cat="food" data-reveal="zoom" data-reveal-delay="2">
+          <figure class="gallery__item gallery__item--sq" data-cat="food" data-reveal="zoom" data-reveal-delay="2">
             <img src="assets/img/dish-3.webp" alt="بستنی سنتی زعفرانی و فالوده با چای" width="1000" height="545" loading="lazy" data-full="assets/img/dish-3.webp">
             <figcaption>دسر آخر شب</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--sq" tabindex="0" role="button"> data-cat="detail" data-reveal="zoom" data-reveal-delay="3">
+          <figure class="gallery__item gallery__item--sq" data-cat="detail" data-reveal="zoom" data-reveal-delay="3">
             <img src="assets/img/mosaic.webp" alt="کاشی‌های فیروزه‌ای و لاجوردی سنتی" width="1200" height="655" loading="lazy" data-full="assets/img/mosaic.webp">
             <figcaption>کاشی‌های اصل بنای قدیمی</figcaption>
           </figure>
 
-          <figure class="gallery__item gallery__item--wide" tabindex="0" role="button"> data-cat="space" data-reveal="zoom">
+          <figure class="gallery__item gallery__item--wide" data-cat="space" data-reveal="zoom">
             <img src="assets/img/chef.webp" alt="سرآشپز باغ نارنج در آشپزخانه" width="800" height="1433" loading="lazy" data-full="assets/img/chef.webp" style="object-position:center 32%">
             <figcaption>خانم مهین، آشپزخانهٔ اصلی</figcaption>
           </figure>
@@ -239,6 +242,9 @@
             <li><a href="gallery.html">گالری تصاویر</a></li>
             <li><a href="about.html">داستان باغ نارنج</a></li>
             <li><a href="contact.html#reserve">رزرو میز</a></li>
+            <li><a href="careers.html">کارتابل رزومه</a></li>
+            <li><a href="downloads.html">کارت ویزیت و دانلودها</a></li>
+            <li><a href="components.html">کتابخانهٔ کامپوننت</a></li>
             <li><a href="contact.html#faq">سوال‌های پرتکرار</a></li>
           </ul>
         </div>
@@ -272,7 +278,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© ۱۴۰۴ باغ نارنج — همهٔ حقوق محفوظ است.</p>
+        <p>© <span data-year>۱۴۰۴</span> باغ نارنج — همهٔ حقوق محفوظ است.</p>
         <p><a href="#">قواعد رزرو</a> · <a href="#">حریم خصوصی</a> · <a href="contact.html">تماس با ما</a></p>
       </div>
     </div>
@@ -282,6 +288,8 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
+  <script src="assets/js/lenis.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/enhance.js" defer></script>
 </body>
 </html>

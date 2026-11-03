@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="no-js">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.className = "js";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>باغ نارنج | کافه‌رستوران سنتی ایرانی در تهران</title>
   <meta name="description" content="کافه‌رستوران سنتی باغ نارنج: غذای خانگی ایرانی با برنج ایرانی و زعفران قائنات، حیاط نارنج، چای هیزمی و رزرو آنلاین میز در خیابان ولیعصر تهران.">
@@ -13,7 +12,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:title" content="باغ نارنج | کافه‌رستوران سنتی ایرانی در تهران">
   <meta property="og:description" content="کافه‌رستوران سنتی باغ نارنج: غذای خانگی ایرانی با برنج ایرانی و زعفران قائنات، حیاط نارنج، چای هیزمی و رزرو آنلاین میز در خیابان ولیعصر تهران.">
-  <meta property="og:image" content="https://baghenaranj.example/assets/img/og.jpg">
+  <meta property="og:image" content="assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +27,7 @@
     "description": "کافه‌رستوران سنتی ایرانی با غذاهای خانگی، حیاط نارنج و چای سنتی.",
     "servesCuisine": "Persian",
     "priceRange": "$$",
-    "image": "https://baghenaranj.example/assets/img/hero.webp",
+    "image": "assets/img/hero.jpg",
     "telephone": "+982188776655",
     "address": {
       "@type": "PostalAddress",
@@ -42,6 +41,7 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
   <header class="site-header">
@@ -65,6 +65,7 @@
         <a href="menu.html" data-nav="menu">منو</a>
         <a href="gallery.html" data-nav="gallery">گالری</a>
         <a href="about.html" data-nav="about">درباره ما</a>
+        <a href="careers.html" data-nav="careers">رزومه‌ها</a>
         <a href="contact.html" data-nav="contact">تماس و رزرو</a>
       </nav>
 
@@ -89,6 +90,8 @@
     <a href="menu.html">منو <span>غذاهای خانگی</span></a>
     <a href="gallery.html">گالری <span>تصاویر فضا</span></a>
     <a href="about.html">درباره ما <span>قصهٔ ما</span></a>
+    <a href="careers.html">رزومه‌ها <span>کارتابل رزومه</span></a>
+    <a href="downloads.html">دانلودها <span>کارت ویزیت</span></a>
     <a href="contact.html">تماس و رزرو <span>نشانی و ساعت</span></a>
     <a class="btn btn--terra" href="contact.html#reserve">رزرو میز</a>
   </div>
@@ -96,7 +99,7 @@
   <main id="main">
 
     <!-- ===== هیرو ===== -->
-    <section class="hero">
+    <section class="hero grain">
       <div class="hero__media">
         <img src="assets/img/hero.webp" alt="حیاط سنتی باغ نارنج در نور عصرگاهی، با میزی چیده‌شده و سماور مسی" width="1600" height="873" fetchpriority="high">
       </div>
@@ -105,7 +108,7 @@
       <div class="hero__inner">
         <div>
           <span class="hero__badge"><span class="dot"></span> هر روز از ۱۲ تا ۲۳:۳۰ باز است</span>
-          <h1>غذای خانگی ایرانی، زیر سایهٔ <em>نارنج</em></h1>
+          <h1 data-kinetic>غذای خانگی ایرانی، زیر سایهٔ <em data-no-kinetic>نارنج</em></h1>
           <p class="hero__text">
             در حیاطی قدیمی در قلب تهران، برنج ایرانی را با زعفران قائنات دم می‌کنیم و خورش را
             به همان آرامشی می‌پزیم که در خانهٔ مادربزرگ بود. اینجا عجله معنا ندارد.
@@ -164,15 +167,82 @@
         <span>چای هیزمی با نبات <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
         <span>حیاط نارنج و فواره <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
         <span>دسرهای خانگی <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
-      
-        <span>برنج دم‌کشیدهٔ ایرانی <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
-        <span>زعفران قائنات <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
-        <span>نان تازهٔ تنور سنگی <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
-        <span>چای هیزمی با نبات <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
-        <span>حیاط نارنج و فواره <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
-        <span>دسرهای خانگی <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1H20l-5 3.6 1.9 6.1-4.9-3.6-4.9 3.6L9 11.7 4 8.1h6.1L12 2Z"/></svg></span>
       </div>
     </div>
+
+
+    <!-- ===== ویجت رزرو سریع ===== -->
+    <section class="section section--tight" id="book">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:1.6rem">
+          <div data-reveal>
+            <span class="eyebrow">رزرو سریع</span>
+            <h2 class="h-section" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">میز را <span class="accent">همین حالا</span> انتخاب کنید</h2>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-soft);max-width:36ch" data-reveal>
+            روز، ساعت و تعداد نفرات را بزنید؛ خلاصهٔ رزرو همان‌جا ساخته می‌شود.
+          </p>
+        </div>
+
+        <div class="booker" id="booker" data-reveal>
+          <div class="booker__head">
+            <div>
+              <h3 class="h-card">رزرو میز باغ نارنج</h3>
+              <p style="font-size:.84rem;color:var(--ink-soft);margin-top:.2rem">تا ۱۲ نفر آنلاین؛ بیشتر از آن با تلفن رزرو تماس بگیرید.</p>
+            </div>
+            <span class="booker__live"><i></i> به‌روزرسانی زندهٔ ظرفیت</span>
+          </div>
+
+          <div class="booker__section">
+            <div class="booker__label">۱. روز <b>۱۰ روز آینده</b></div>
+            <div class="days" role="group" aria-label="انتخاب روز">
+              <button type="button" class="day" data-fa="امروز" data-busy="20:30,21:00" aria-pressed="true"><b>امروز</b><small>۳ آبان</small></button>
+              <button type="button" class="day" data-fa="فردا" data-busy="19:00" aria-pressed="false"><b>فردا</b><small>۴ آبان</small></button>
+              <button type="button" class="day" data-fa="شنبه" data-busy="" aria-pressed="false"><b>شنبه</b><small>۵ آبان</small></button>
+              <button type="button" class="day" data-fa="یک‌شنبه" data-busy="13:00,13:30" aria-pressed="false"><b>یک‌شنبه</b><small>۶ آبان</small></button>
+              <button type="button" class="day" data-fa="دوشنبه" data-busy="" aria-pressed="false"><b>دوشنبه</b><small>۷ آبان</small></button>
+              <button type="button" class="day" data-fa="سه‌شنبه" data-busy="21:00,21:30" aria-pressed="false"><b>سه‌شنبه</b><small>۸ آبان</small></button>
+              <button type="button" class="day" data-fa="چهارشنبه" data-busy="" aria-pressed="false"><b>چهارشنبه</b><small>۹ آبان</small></button>
+              <button type="button" class="day" data-fa="پنجشنبه" data-busy="19:30,20:00,20:30" aria-pressed="false"><b>پنجشنبه</b><small>۱۰ آبان</small></button>
+              <button type="button" class="day" data-fa="جمعه" data-busy="13:00,13:30,14:00" aria-pressed="false"><b>جمعه</b><small>۱۱ آبان</small></button>
+              <button type="button" class="day" data-fa="شنبه بعد" data-busy="" aria-pressed="false"><b>شنبه</b><small>۱۲ آبان</small></button>
+            </div>
+          </div>
+
+          <div class="booker__section">
+            <div class="booker__label">۲. ساعت <b>ساعت‌های خط‌خورده پر است</b></div>
+            <div class="slots" role="group" aria-label="انتخاب ساعت">
+              <button type="button" class="slot" data-time="۱۲:۳۰" aria-pressed="false">۱۲:۳۰</button>
+              <button type="button" class="slot" data-time="۱۳:۰۰" aria-pressed="false">۱۳:۰۰</button>
+              <button type="button" class="slot" data-time="۱۳:۳۰" aria-pressed="false">۱۳:۳۰</button>
+              <button type="button" class="slot" data-time="۱۸:۳۰" aria-pressed="false">۱۸:۳۰</button>
+              <button type="button" class="slot" data-time="۱۹:۰۰" aria-pressed="false">۱۹:۰۰ <em>پرجستجو</em></button>
+              <button type="button" class="slot" data-time="۱۹:۳۰" aria-pressed="false">۱۹:۳۰</button>
+              <button type="button" class="slot" data-time="۲۰:۰۰" aria-pressed="false">۲۰:۰۰</button>
+              <button type="button" class="slot" data-time="۲۰:۳۰" aria-pressed="false">۲۰:۳۰</button>
+              <button type="button" class="slot" data-time="۲۱:۰۰" aria-pressed="false">۲۱:۰۰</button>
+              <button type="button" class="slot" data-time="۲۱:۳۰" aria-pressed="false">۲۱:۳۰</button>
+            </div>
+          </div>
+
+          <div class="booker__section">
+            <div class="booker__label">۳. تعداد نفرات</div>
+            <div class="guest-stepper">
+              <button type="button" data-guests="-" aria-label="یک نفر کمتر">−</button>
+              <output aria-live="polite">۲ نفر</output>
+              <button type="button" data-guests="+" aria-label="یک نفر بیشتر">+</button>
+            </div>
+          </div>
+
+          <div class="booker__foot">
+            <p class="booker__result is-empty" aria-live="polite">
+              <span>روز و ساعت را انتخاب کنید تا خلاصهٔ رزرو را ببینید.</span>
+            </p>
+            <a class="btn btn--terra" data-booker-cta href="contact.html#reserve">ادامهٔ رزرو</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ===== داستان ===== -->
     <section class="section" id="story">
@@ -229,7 +299,7 @@
         </div>
 
         <div class="dish-grid">
-          <article class="dish-card" data-reveal data-reveal-delay="1">
+          <article class="dish-card spotlight tilt" data-reveal data-reveal-delay="1">
             <div class="dish-card__media">
               <img src="assets/img/dish-1.webp" alt="تهچین زعفرانی با زرشک و خلال پسته در ظرف مسی" width="1000" height="545" loading="lazy">
               <span class="dish-card__tag">پرفروش‌ترین</span>
@@ -247,7 +317,7 @@
             </div>
           </article>
 
-          <article class="dish-card" data-reveal data-reveal-delay="2">
+          <article class="dish-card spotlight tilt" data-reveal data-reveal-delay="2">
             <div class="dish-card__media">
               <img src="assets/img/dish-2.webp" alt="خورش قورمه‌سبزی در کاسهٔ سفالی با لیمو عمانی" width="1000" height="545" loading="lazy">
               <span class="dish-card__tag">دستور خانوادگی</span>
@@ -265,7 +335,7 @@
             </div>
           </article>
 
-          <article class="dish-card" data-reveal data-reveal-delay="3">
+          <article class="dish-card spotlight tilt" data-reveal data-reveal-delay="3">
             <div class="dish-card__media">
               <img src="assets/img/dish-3.webp" alt="بستنی سنتی زعفرانی با فالوده و چای" width="1000" height="545" loading="lazy">
               <span class="dish-card__tag">دسر</span>
@@ -338,7 +408,10 @@
           </div>
           <div class="cta-band__actions">
             <a class="btn" href="contact.html#reserve">رزرو آنلاین میز</a>
-            <a class="btn btn--light" href="tel:+982188776655">تماس تلفنی</a>
+            <a class="btn btn--light" href="downloads.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              دانلود کارت ویزیت
+            </a>
           </div>
         </div>
       </div>
@@ -484,6 +557,9 @@
             <li><a href="gallery.html">گالری تصاویر</a></li>
             <li><a href="about.html">داستان باغ نارنج</a></li>
             <li><a href="contact.html#reserve">رزرو میز</a></li>
+            <li><a href="careers.html">کارتابل رزومه</a></li>
+            <li><a href="downloads.html">کارت ویزیت و دانلودها</a></li>
+            <li><a href="components.html">کتابخانهٔ کامپوننت</a></li>
             <li><a href="contact.html#faq">سوال‌های پرتکرار</a></li>
           </ul>
         </div>
@@ -517,7 +593,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© ۱۴۰۴ باغ نارنج — همهٔ حقوق محفوظ است.</p>
+        <p>© <span data-year>۱۴۰۴</span> باغ نارنج — همهٔ حقوق محفوظ است.</p>
         <p><a href="#">قواعد رزرو</a> · <a href="#">حریم خصوصی</a> · <a href="contact.html">تماس با ما</a></p>
       </div>
     </div>
@@ -527,6 +603,8 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
+  <script src="assets/js/lenis.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/enhance.js" defer></script>
 </body>
 </html>

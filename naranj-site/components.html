@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کتابخانهٔ کامپوننت | باغ نارنج</title>
+  <meta name="description" content="کامپوننت‌های تعاملی سایت باغ نارنج: دکمه‌ها، ویجت رزرو میز، کارت‌های تیلت و نورافکن، حلقه‌های آمار، آکاردئون و اسکرول نرم.">
+  <meta name="theme-color" content="#fbf3e6">
+  <link rel="canonical" href="https://baghenaranj.example/components">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="باغ نارنج">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="کتابخانهٔ کامپوننت | باغ نارنج">
+  <meta property="og:description" content="کامپوننت‌های تعاملی سایت باغ نارنج: دکمه‌ها، ویجت رزرو میز، کارت‌های تیلت و نورافکن، حلقه‌های آمار، آکاردئون و اسکرول نرم.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "باغ نارنج",
+    "description": "کافه‌رستوران سنتی ایرانی با غذاهای خانگی، حیاط نارنج و چای سنتی.",
+    "servesCuisine": "Persian",
+    "priceRange": "$$",
+    "image": "assets/img/hero.jpg",
+    "telephone": "+982188776655",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "خیابان ولیعصر، کوچه نارنج، پلاک ۱۲",
+      "addressLocality": "تهران",
+      "addressCountry": "IR"
+    },
+    "openingHours": ["Mo-Th 12:00-16:00", "Mo-Th 18:00-23:30", "Fr 13:00-23:30", "Sa-Su 12:00-23:30"],
+    "acceptsReservations": "True"
+  }
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="باغ نارنج — صفحه اصلی">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="27" r="13" fill="#e3a136"/>
+          <path d="M24 14c-1.6-5 1.3-9.2 6.6-10.8C30.3 8.3 28.4 13.4 24 14Z" fill="#10403e"/>
+          <path d="M23 14.5C19 11 14.8 11.6 12.2 13.2c3.1 3.6 7.3 3.7 10.8 1.3Z" fill="#1a5c56"/>
+          <circle cx="24" cy="27" r="18.4" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
+          <circle cx="19" cy="22" r="2.4" fill="#fff" fill-opacity=".4"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">باغ نارنج</span>
+          <span class="brand__sub">BAAGH-E NARANJ</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <a href="index.html" data-nav="home">خانه</a>
+        <a href="menu.html" data-nav="menu">منو</a>
+        <a href="gallery.html" data-nav="gallery">گالری</a>
+        <a href="about.html" data-nav="about">درباره ما</a>
+        <a href="careers.html" data-nav="careers">رزومه‌ها</a>
+        <a href="contact.html" data-nav="contact">تماس و رزرو</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+982188776655">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <span>۰۲۱-۸۸۷۷۶۶۵۵</span>
+        </a>
+        <a class="btn btn--terra" href="contact.html#reserve">
+          رزرو میز
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="باز کردن منو">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">خانه <span>حیاط نارنج</span></a>
+    <a href="menu.html">منو <span>غذاهای خانگی</span></a>
+    <a href="gallery.html">گالری <span>تصاویر فضا</span></a>
+    <a href="about.html">درباره ما <span>قصهٔ ما</span></a>
+    <a href="careers.html">رزومه‌ها <span>کارتابل رزومه</span></a>
+    <a href="downloads.html">دانلودها <span>کارت ویزیت</span></a>
+    <a href="contact.html">تماس و رزرو <span>نشانی و ساعت</span></a>
+    <a class="btn btn--terra" href="contact.html#reserve">رزرو میز</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== سرصفحه ===== -->
+    <section class="page-head">
+      <div class="page-head__bg" aria-hidden="true"></div>
+      <div class="container page-head__inner">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="index.html">خانه</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span aria-current="page">کتابخانهٔ کامپوننت</span>
+        </nav>
+        <span class="eyebrow">سیستم طراحی</span>
+        <h1>کامپوننت‌های <span class="accent">باغ نارنج</span></h1>
+        <p>همهٔ اجزای تعاملی سایت در یک صفحه: دکمه‌ها، ویجت رزرو، کارت‌های تیلت و نورافکن، آکاردئون، حلقه‌های آمار و اسکرول نرم. هر بخش را می‌توانید همین‌جا امتحان کنید.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <nav class="comp-nav" data-scrollspy aria-label="فهرست کامپوننت‌ها">
+          <a href="#c-buttons">دکمه‌ها</a>
+          <a href="#c-booker">رزرو</a>
+          <a href="#c-cards">کارت‌های تعاملی</a>
+          <a href="#c-rings">آمار</a>
+          <a href="#c-acc">آکاردئون</a>
+          <a href="#c-stack">کارت‌های استکی</a>
+          <a href="#c-motion">حرکت و اسکرول</a>
+        </nav>
+
+        <!-- ===== دکمه‌ها و نشان‌ها ===== -->
+        <div class="comp-block" id="c-buttons">
+          <div class="comp-block__head">
+            <div>
+              <h2>دکمه‌ها، نشان‌ها و پیل‌ها</h2>
+              <p>حالت‌های اصلی، شبح، روشن روی پس‌زمینهٔ تیره و اندازهٔ کوچک — همه با فوکوس واضح و انیمیشن ملایم.</p>
+            </div>
+            <span class="comp-tag">پایه</span>
+          </div>
+          <div class="demo-surface">
+            <div class="demo-row">
+              <button class="btn btn--terra" type="button">دکمهٔ اصلی</button>
+              <button class="btn btn--ghost" type="button">دکمهٔ شبح</button>
+              <button class="btn btn--ink" type="button">دکمهٔ تیره</button>
+              <button class="btn btn--sm btn--terra" type="button">اندازهٔ کوچک</button>
+              <button class="btn btn--ghost" type="button" disabled style="opacity:.45">غیرفعال</button>
+            </div>
+            <div class="demo-row" style="margin-top:1.25rem">
+              <span class="pill">نشان ساده</span>
+              <span class="pill pill--veg">گیاهی</span>
+              <span class="pill pill--spicy">تند</span>
+              <span class="booker__live"><i></i> وضعیت زنده</span>
+              <span class="comp-tag">برچسب</span>
+            </div>
+            <div class="demo-row" style="margin-top:1.25rem">
+              <button class="btn btn--terra" type="button" data-toast="این یک توست نمایشی است؛ برای پیام‌های کوتاه استفاده می‌شود.">نمایش توست</button>
+              <button class="btn btn--ghost" type="button" data-toast="رزرو شما ثبت شد. (نسخهٔ نمایشی)">توست موفقیت</button>
+            </div>
+            <div class="demo-row" style="margin-top:1.25rem">
+              <a class="link-arrow" href="#c-cards">
+                پیوند با فلش
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ویجت رزرو ===== -->
+        <div class="comp-block" id="c-booker">
+          <div class="comp-block__head">
+            <div>
+              <h2>ویجت رزرو میز</h2>
+              <p>روز، ساعت و تعداد نفرات؛ ساعت‌های پر برای هر روز متفاوت‌اند و خلاصهٔ رزرو به‌صورت زنده ساخته می‌شود.</p>
+            </div>
+            <span class="comp-tag">تعاملی</span>
+          </div>
+          <div class="booker" id="booker-demo">
+            <div class="booker__head">
+              <div>
+                <h3 class="h-card">رزرو میز</h3>
+                <p style="font-size:.84rem;color:var(--ink-soft);margin-top:.2rem">همین کامپوننت در صفحهٔ اصلی هم هست.</p>
+              </div>
+              <span class="booker__live"><i></i> ظرفیت زنده</span>
+            </div>
+            <div class="booker__section">
+              <div class="booker__label">۱. روز</div>
+              <div class="days" role="group" aria-label="انتخاب روز">
+                <button type="button" class="day" data-fa="امروز" data-busy="21:00" aria-pressed="true"><b>امروز</b><small>۳ آبان</small></button>
+                <button type="button" class="day" data-fa="فردا" data-busy="" aria-pressed="false"><b>فردا</b><small>۴ آبان</small></button>
+                <button type="button" class="day" data-fa="شنبه" data-busy="13:00,20:00" aria-pressed="false"><b>شنبه</b><small>۵ آبان</small></button>
+                <button type="button" class="day" data-fa="یک‌شنبه" data-busy="" aria-pressed="false"><b>یک‌شنبه</b><small>۶ آبان</small></button>
+                <button type="button" class="day" data-fa="دوشنبه" data-busy="19:00,19:30" aria-pressed="false"><b>دوشنبه</b><small>۷ آبان</small></button>
+              </div>
+            </div>
+            <div class="booker__section">
+              <div class="booker__label">۲. ساعت</div>
+              <div class="slots" role="group" aria-label="انتخاب ساعت">
+                <button type="button" class="slot" data-time="۱۲:۳۰" aria-pressed="false">۱۲:۳۰</button>
+                <button type="button" class="slot" data-time="۱۳:۰۰" aria-pressed="false">۱۳:۰۰</button>
+                <button type="button" class="slot" data-time="۱۸:۳۰" aria-pressed="false">۱۸:۳۰</button>
+                <button type="button" class="slot" data-time="۱۹:۰۰" aria-pressed="false">۱۹:۰۰ <em>پرجستجو</em></button>
+                <button type="button" class="slot" data-time="۲۰:۰۰" aria-pressed="false">۲۰:۰۰</button>
+                <button type="button" class="slot" data-time="۲۱:۰۰" aria-pressed="false">۲۱:۰۰</button>
+                <button type="button" class="slot" data-time="۲۱:۳۰" aria-pressed="false">۲۱:۳۰</button>
+              </div>
+            </div>
+            <div class="booker__section">
+              <div class="booker__label">۳. نفرات</div>
+              <div class="guest-stepper">
+                <button type="button" data-guests="-" aria-label="کمتر">−</button>
+                <output aria-live="polite">۲ نفر</output>
+                <button type="button" data-guests="+" aria-label="بیشتر">+</button>
+              </div>
+            </div>
+            <div class="booker__foot">
+              <p class="booker__result is-empty" id="booker-summary" aria-live="polite">
+                <span>روز و ساعت را انتخاب کنید.</span>
+              </p>
+              <a class="btn btn--terra" data-booker-cta href="contact.html#reserve">ادامه</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== کارت‌های تعاملی ===== -->
+        <div class="comp-block" id="c-cards">
+          <div class="comp-block__head">
+            <div>
+              <h2>کارت‌های تعاملی</h2>
+              <p>کارت با نورافکن دنبال‌کنندهٔ ماوس و تیلت سه‌بعدی ملایم. روی دسکتاپ ماوس را حرکت دهید؛ روی موبایل حالت ساده می‌شود.</p>
+            </div>
+            <span class="comp-tag">ماوس</span>
+          </div>
+          <div class="dish-grid">
+            <article class="dish-card spotlight tilt" data-tilt-max="6">
+              <div class="dish-card__media">
+                <img src="assets/img/dish-1.webp" alt="تهچین زعفرانی" width="1000" height="545" loading="lazy">
+                <span class="dish-card__tag">نورافکن</span>
+              </div>
+              <div class="dish-card__body">
+                <div class="dish-card__top"><h3 class="h-card">تهچین زعفرانی</h3><span class="dish-card__price">۳۲۰٬۰۰۰</span></div>
+                <p>کارت با هالهٔ طلایی که جای اشاره‌گر را دنبال می‌کند.</p>
+                <div class="pill-row"><span class="pill">تک‌نفره</span></div>
+              </div>
+            </article>
+            <article class="dish-card spotlight tilt" data-tilt-max="8">
+              <div class="dish-card__media">
+                <img src="assets/img/dish-2.webp" alt="قورمه‌سبزی" width="1000" height="545" loading="lazy">
+                <span class="dish-card__tag">تیلت</span>
+              </div>
+              <div class="dish-card__body">
+                <div class="dish-card__top"><h3 class="h-card">قورمه‌سبزی</h3><span class="dish-card__price">۲۹۰٬۰۰۰</span></div>
+                <p>چرخش سه‌بعدی تا ۸ درجه در جهت اشاره‌گر.</p>
+                <div class="pill-row"><span class="pill">با برنج</span></div>
+              </div>
+            </article>
+            <article class="dish-card spotlight tilt" data-tilt-max="5">
+              <div class="dish-card__media">
+                <img src="assets/img/dish-3.webp" alt="بستنی سنتی" width="1000" height="545" loading="lazy">
+                <span class="dish-card__tag">ترکیبی</span>
+              </div>
+              <div class="dish-card__body">
+                <div class="dish-card__top"><h3 class="h-card">بستنی سنتی</h3><span class="dish-card__price">۱۶۰٬۰۰۰</span></div>
+                <p>نورافکن + تیلت + بزرگ‌شدن تصویر هنگام هاور.</p>
+                <div class="pill-row"><span class="pill pill--veg">گیاهی</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ===== آمار با حلقه ===== -->
+        <div class="comp-block" id="c-rings">
+          <div class="comp-block__head">
+            <div>
+              <h2>آمار با حلقهٔ پیشرفت</h2>
+              <p>حلقه با ورود به دید، پر می‌شود و عدد از صفر شمرده می‌شود.</p>
+            </div>
+            <span class="comp-tag">ورودی</span>
+          </div>
+          <div class="ring-stats" style="grid-template-columns:repeat(4,1fr)">
+            <div class="ring-card">
+              <div class="ring" data-pct="96" aria-hidden="true">
+                <svg viewBox="0 0 74 74"><circle class="track" cx="37" cy="37" r="32"/><circle class="bar" cx="37" cy="37" r="32"/></svg>
+                <b>۹۶٪</b>
+              </div>
+              <span>رضایت مهمانان</span>
+            </div>
+            <div class="ring-card">
+              <div class="ring" data-pct="88" aria-hidden="true">
+                <svg viewBox="0 0 74 74"><circle class="track" cx="37" cy="37" r="32"/><circle class="bar" cx="37" cy="37" r="32"/></svg>
+                <b>۸۸٪</b>
+              </div>
+              <span>رزروهای تکرارشده</span>
+            </div>
+            <div class="ring-card">
+              <div class="ring" data-pct="72" aria-hidden="true">
+                <svg viewBox="0 0 74 74"><circle class="track" cx="37" cy="37" r="32"/><circle class="bar" cx="37" cy="37" r="32"/></svg>
+                <b>۷۲٪</b>
+              </div>
+              <span>مواد اولیهٔ محلی</span>
+            </div>
+            <div class="ring-card">
+              <div class="ring" data-pct="45" aria-hidden="true">
+                <svg viewBox="0 0 74 74"><circle class="track" cx="37" cy="37" r="32"/><circle class="bar" cx="37" cy="37" r="32"/></svg>
+                <b>۴۵٪</b>
+              </div>
+              <span>میزهای حیاط</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== آکاردئون ===== -->
+        <div class="comp-block" id="c-acc">
+          <div class="comp-block__head">
+            <div>
+              <h2>آکاردئون</h2>
+              <p>باز و بستهٔ نرم با انتقال ارتفاع؛ دسترس‌پذیر با `aria-expanded` و کنترل پنل.</p>
+            </div>
+            <span class="comp-tag">بدون JS سنگین</span>
+          </div>
+          <div class="acc" style="max-width:820px">
+            <div class="acc__item is-open">
+              <button class="acc__head" type="button" aria-expanded="true" aria-controls="ca-1">
+                چرا از این کامپوننت‌ها استفاده شده؟
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc__body" id="ca-1"><div><p>هر کامپوننت با HTML، CSS و مقدار کمی جاوااسکریپت ساخته شده تا سایت سریع بماند و به فریم‌ورک وابسته نباشد.</p></div></div>
+            </div>
+            <div class="acc__item">
+              <button class="acc__head" type="button" aria-expanded="false" aria-controls="ca-2">
+                روی موبایل چطور کار می‌کند؟
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc__body" id="ca-2" hidden><div><p>انیمیشن‌های سنگین (تیلت، نورافکن، ذره‌ها) روی دستگاه لمسی و در حالت «کاهش حرکت» غیرفعال می‌شوند.</p></div></div>
+            </div>
+            <div class="acc__item">
+              <button class="acc__head" type="button" aria-expanded="false" aria-controls="ca-3">
+                اسکرول نرم چگونه پیاده شده؟
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc__body" id="ca-3" hidden><div><p>با کتابخانهٔ Lenis (۱۹ کیلوبایت، محلی و بدون CDN) که اسکرول را نرم می‌کند؛ در حالت کاهش حرکت خودکار خاموش می‌شود.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== کارت‌های استکی ===== -->
+        <div class="comp-block" id="c-stack">
+          <div class="comp-block__head">
+            <div>
+              <h2>کارت‌های روی‌هم‌شونده (Sticky Stack)</h2>
+              <p>با اسکرول، کارت‌ها روی هم جمع می‌شوند — مناسب مراحل یا اصول کار.</p>
+            </div>
+            <span class="comp-tag">اسکرول</span>
+          </div>
+          <div class="stack-scroll">
+            <article class="stack-card">
+              <span class="stack-card__num">۱</span>
+              <div><h3>مواد اولیهٔ روز</h3><p>خرید صبحگاهی از بازار روز؛ هیچ چیزی از شب قبل نگه داشته نمی‌شود.</p></div>
+              <span class="stack-card__tag">۰۶:۳۰</span>
+            </article>
+            <article class="stack-card">
+              <span class="stack-card__num">۲</span>
+              <div><h3>دم‌کشیدن برنج</h3><p>برنج ایرانی با زعفران قائنات و کرهٔ محلی، در دیگ‌های مسی.</p></div>
+              <span class="stack-card__tag">۱۰:۰۰</span>
+            </article>
+            <article class="stack-card">
+              <span class="stack-card__num">۳</span>
+              <div><h3>چیدن میز</h3><p>سفرهٔ پارچه‌ای، سماور و گل تازه — پیش از رسیدن اولین مهمان.</p></div>
+              <span class="stack-card__tag">۱۱:۳۰</span>
+            </article>
+            <article class="stack-card">
+              <span class="stack-card__num">۴</span>
+              <div><h3>سرو و خداحافظی</h3><p>میز تا آخرین لحظه مال مهمان است؛ چای تجدید می‌شود.</p></div>
+              <span class="stack-card__tag">تا ۲۳:۳۰</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- ===== حرکت و اسکرول ===== -->
+        <div class="comp-block" id="c-motion">
+          <div class="comp-block__head">
+            <div>
+              <h2>حرکت و اسکرول</h2>
+              <p>اسکرول نرم، نوار پیشرفت بالای صفحه، تیتر کلمه‌به‌کلمه و پارالاکس هیرو. اگر ترجیح می‌دهید انیمیشن نباشد، سیستم‌عامل را روی «کاهش حرکت» بگذارید.</p>
+            </div>
+            <span class="comp-tag">انیمیشن</span>
+          </div>
+          <div class="demo-surface">
+            <div class="demo-row">
+              <a class="btn btn--terra" href="#main">بازگشت به بالای صفحه (نرم)</a>
+              <button class="btn btn--ghost" type="button" data-toast="اسکرول نرم فعال است.">وضعیت اسکرول نرم</button>
+            </div>
+            <p style="font-size:.84rem;color:var(--ink-soft);margin-top:1rem;max-width:60ch">
+              تیتر متحرک را در صفحهٔ اصلی ببینید؛ نوار پیشرفت اسکرول بالای همین صفحه در حال کار است.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="باغ نارنج">
+            <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <circle cx="24" cy="27" r="13" fill="#e3a136"/>
+              <path d="M24 14c-1.6-5 1.3-9.2 6.6-10.8C30.3 8.3 28.4 13.4 24 14Z" fill="#7fb3a5"/>
+              <path d="M23 14.5C19 11 14.8 11.6 12.2 13.2c3.1 3.6 7.3 3.7 10.8 1.3Z" fill="#4f8f82"/>
+              <circle cx="24" cy="27" r="18.4" fill="none" stroke="#fbf3e6" stroke-opacity=".22" stroke-width="1.2"/>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">باغ نارنج</span>
+              <span class="brand__sub">BAAGH-E NARANJ</span>
+            </span>
+          </a>
+          <p>از سال ۱۳۸۵ در حیاطی پر از نارنج، غذای خانگی ایرانی سرو می‌کنیم؛ با برنج ایرانی، زعفران قائنات و دستورهایی که از مادربزرگ‌ها به ما رسیده است.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="اینستاگرام باغ نارنج">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="تلگرام باغ نارنج">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.4c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4L20.8 3.2c.8-.3 1.4.2 1.1 1.1Z"/></svg>
+            </a>
+            <a href="#" aria-label="واتس‌اپ باغ نارنج">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6c-.3-.2-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.2s-.8.9-.9 1c-.2.2-.3.2-.6 0a6.6 6.6 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.5 2.6 1 3.1.8 3.7.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="menu.html">منوی غذا</a></li>
+            <li><a href="gallery.html">گالری تصاویر</a></li>
+            <li><a href="about.html">داستان باغ نارنج</a></li>
+            <li><a href="contact.html#reserve">رزرو میز</a></li>
+            <li><a href="careers.html">کارتابل رزومه</a></li>
+            <li><a href="downloads.html">کارت ویزیت و دانلودها</a></li>
+            <li><a href="components.html">کتابخانهٔ کامپوننت</a></li>
+            <li><a href="contact.html#faq">سوال‌های پرتکرار</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ساعت کار</h4>
+          <ul>
+            <li>شنبه تا چهارشنبه</li>
+            <li><span class="num">۱۲:۰۰ – ۱۶:۰۰</span></li>
+            <li><span class="num">۱۸:۰۰ – ۲۳:۳۰</span></li>
+            <li style="margin-top:.7rem">پنجشنبه و جمعه</li>
+            <li><span class="num">۱۳:۰۰ – ۲۳:۳۰</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>خبرنامهٔ نارنج</h4>
+          <address>
+            تهران، خیابان ولیعصر، کوچه نارنج، پلاک ۱۲<br>
+            <a class="num" href="tel:+982188776655">۰۲۱-۸۸۷۷۶۶۵۵</a>
+          </address>
+          <form class="footer-news" id="newsletter" novalidate>
+            <label class="visually-hidden" for="news-email">ایمیل شما</label>
+            <input id="news-email" type="email" placeholder="ایمیل شما" autocomplete="email">
+            <button type="submit" aria-label="عضویت در خبرنامه">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            </button>
+          </form>
+          <p id="news-msg" style="font-size:.76rem;margin-top:.5rem;min-height:1.2em" role="status"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>۱۴۰۴</span> باغ نارنج — همهٔ حقوق محفوظ است.</p>
+        <p><a href="#">قواعد رزرو</a> · <a href="#">حریم خصوصی</a> · <a href="contact.html">تماس با ما</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="بازگشت به بالای صفحه">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="assets/js/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/enhance.js" defer></script>
+</body>
+</html>
