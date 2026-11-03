@@ -3402,3 +3402,455 @@ html.lenis body {
     display: none !important;
   }
 }
+
+
+/* =========================================================
+   ۳۲. حالت شب (تم تیره)
+   ========================================================= */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --cream: #14100c;
+  --cream-2: #1b1611;
+  --card: #201a14;
+  --ink: #f6ece0;
+  --ink-soft: #c3b3a3;
+  --ink-faint: #96857a;
+  --terra: #e2774f;
+  --terra-dark: #f09a74;
+  --saffron: #eab254;
+  --saffron-soft: #3a2c17;
+  --teal: #0f2f2c;
+  --teal-2: #1c5f58;
+  --line: rgba(246, 236, 224, 0.13);
+  --line-strong: rgba(246, 236, 224, 0.24);
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, 0.85);
+}
+html[data-theme='dark'] body {
+  background: var(--cream);
+}
+html[data-theme='dark'] .site-header.is-stuck {
+  background: rgba(20, 16, 12, 0.82);
+}
+html[data-theme='dark'] .mobile-nav {
+  background: var(--cream);
+}
+html[data-theme='dark'] .page-head__bg {
+  opacity: 0.22;
+  filter: saturate(0.6) brightness(0.7);
+}
+html[data-theme='dark'] .section--teal {
+  background: #0b2321;
+}
+html[data-theme='dark'] .faq details[open],
+html[data-theme='dark'] .acc__item.is-open {
+  border-color: rgba(226, 119, 79, 0.35);
+}
+html[data-theme='dark'] .form-success {
+  background: rgba(90, 160, 110, 0.14);
+  border-color: rgba(90, 160, 110, 0.32);
+  color: #9ed4b0;
+}
+html[data-theme='dark'] .booker__live {
+  color: #9ed4b0;
+  background: rgba(90, 160, 110, 0.14);
+  border-color: rgba(90, 160, 110, 0.3);
+}
+html[data-theme='dark'] .field input,
+html[data-theme='dark'] .field select,
+html[data-theme='dark'] .field textarea {
+  background: #17120d;
+  border-color: var(--line-strong);
+}
+html[data-theme='dark'] .field input:focus,
+html[data-theme='dark'] .field select:focus,
+html[data-theme='dark'] .field textarea:focus {
+  background: #1d1712;
+  border-color: var(--terra);
+}
+html[data-theme='dark'] .tabs,
+html[data-theme='dark'] .demo-surface,
+html[data-theme='dark'] .upload-box,
+html[data-theme='dark'] .day,
+html[data-theme='dark'] .slot,
+html[data-theme='dark'] .guest-stepper,
+html[data-theme='dark'] .footer-news input {
+  background: var(--cream-2);
+}
+html[data-theme='dark'] .day[aria-pressed='true'],
+html[data-theme='dark'] .tabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: #14100c;
+}
+html[data-theme='dark'] .day[aria-pressed='true'] small {
+  color: rgba(20, 16, 12, 0.65);
+}
+html[data-theme='dark'] .slot[aria-pressed='true'],
+html[data-theme='dark'] .gallery-filters button[aria-pressed='true'] {
+  color: #22160f;
+}
+html[data-theme='dark'] .comp-nav,
+html[data-theme='dark'] .scroll-pills {
+  background: rgba(20, 16, 12, 0.9);
+}
+html[data-theme='dark'] .comp-nav a.is-active,
+html[data-theme='dark'] .tabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: #14100c;
+}
+html[data-theme='dark'] .scroll-pills a.is-active,
+html[data-theme='dark'] .gallery-filters button[aria-pressed='true'] {
+  color: #22160f;
+}
+html[data-theme='dark'] .toast {
+  background: #f6ece0;
+  color: #1a1410;
+}
+html[data-theme='dark'] .toast svg {
+  color: var(--terra-dark);
+}
+html[data-theme='dark'] .map-card__canvas {
+  background:
+    linear-gradient(90deg, rgba(246, 236, 224, 0.05) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(rgba(246, 236, 224, 0.05) 1px, transparent 1px) 0 0 / 46px 46px,
+    var(--cream-2);
+}
+html[data-theme='dark'] .dl-card__thumb,
+html[data-theme='dark'] .cv-card__thumb,
+html[data-theme='dark'] .gallery__item {
+  background: var(--cream-2);
+}
+html[data-theme='dark'] .ring .track {
+  stroke: rgba(246, 236, 224, 0.12);
+}
+html[data-theme='dark'] .quote-main__mark {
+  opacity: 0.5;
+}
+html[data-theme='dark'] img,
+html[data-theme='dark'] .hero__media img {
+  /* عکس‌ها در تم تیره کمی ملایم‌تر */
+  filter: brightness(0.94) contrast(1.02);
+}
+html[data-theme='dark'] .hero__scrim {
+  background: linear-gradient(180deg, rgba(6, 24, 22, 0.7) 0%, rgba(6, 24, 22, 0.3) 40%, rgba(10, 8, 5, 0.92) 100%),
+    radial-gradient(120% 80% at 80% 20%, rgba(10, 50, 47, 0.2), rgba(10, 50, 47, 0.65));
+}
+
+/* دکمهٔ تم */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition: background 0.25s, border-color 0.25s, transform 0.35s var(--ease);
+  flex: none;
+}
+.theme-toggle:hover {
+  background: var(--cream-2);
+  transform: rotate(-12deg);
+}
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  grid-area: 1 / 1;
+  transition: opacity 0.3s, transform 0.4s var(--ease);
+}
+.theme-toggle__moon {
+  opacity: 0;
+  transform: scale(0.6) rotate(35deg);
+}
+html[data-theme='dark'] .theme-toggle__sun {
+  opacity: 0;
+  transform: scale(0.6) rotate(-35deg);
+}
+html[data-theme='dark'] .theme-toggle__moon {
+  opacity: 1;
+  transform: none;
+}
+.footer-badge {
+  font-size: 0.6rem;
+  background: var(--saffron);
+  color: #1a1208;
+  border-radius: 5px;
+  padding: 0 0.3rem;
+  margin-inline-start: 0.25rem;
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =========================================================
+   ۳۳. بنر نصب اپ (PWA)
+   ========================================================= */
+.install-bar {
+  position: fixed;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  z-index: 250;
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 480px;
+  margin-inline: auto;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 0.75rem 0.9rem;
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.45s var(--ease);
+}
+.install-bar.is-visible {
+  display: flex;
+}
+.install-bar__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+}
+.install-bar__text {
+  flex: 1;
+  min-width: 0;
+}
+.install-bar__text b {
+  display: block;
+  font-size: 0.88rem;
+}
+.install-bar__text span {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+.install-bar button {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  flex: none;
+}
+.install-bar [data-install] {
+  background: var(--terra);
+  color: #fff8ef;
+}
+.install-bar [data-install-close] {
+  color: var(--ink-faint);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 620px) {
+  .install-bar {
+    inset-inline: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+
+/* =========================================================
+   ۳۴. صفحهٔ ۴۰۴ و پنل رزروها
+   ========================================================= */
+.lost {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: calc(var(--header-h) + 3rem) 1.25rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.lost__num {
+  font-family: var(--display);
+  font-size: clamp(6rem, 22vw, 13rem);
+  line-height: 0.85;
+  color: var(--terra);
+  opacity: 0.9;
+  margin-bottom: 0.5rem;
+}
+.lost h1 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  margin-bottom: 1rem;
+}
+.lost p {
+  max-width: 46ch;
+  margin-inline: auto;
+  color: var(--ink-soft);
+}
+.lost__actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.lost__links {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2.2rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+.lost__links a:hover {
+  color: var(--terra);
+}
+.lost__orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.lost__orbit span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffd27a, var(--saffron) 52%, #b87323);
+  opacity: 0.5;
+  animation: float-y var(--d, 9s) ease-in-out infinite alternate;
+}
+
+.panel-shell {
+  padding-block: calc(var(--header-h) + 2rem) 4rem;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+.panel-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+.panel-stat b {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  display: block;
+  line-height: 1.1;
+  color: var(--terra);
+}
+.panel-stat span {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.panel-table-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: auto;
+}
+table.bookings {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 720px;
+}
+table.bookings th,
+table.bookings td {
+  padding: 0.8rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.bookings th {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--cream-2);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+table.bookings tbody tr:last-child td {
+  border-bottom: 0;
+}
+table.bookings tbody tr:hover {
+  background: rgba(227, 161, 54, 0.07);
+}
+table.bookings .num {
+  direction: ltr;
+  display: inline-block;
+}
+.status {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.status--new { background: rgba(227, 161, 54, 0.18); color: #8a5c12; }
+.status--ok { background: rgba(72, 124, 84, 0.16); color: #2f5a3c; }
+.status--no { background: rgba(184, 73, 42, 0.14); color: var(--terra-dark); }
+html[data-theme='dark'] .status--new { color: var(--saffron); }
+html[data-theme='dark'] .status--ok { color: #9ed4b0; }
+.panel-empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.panel-note {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  margin-top: 1rem;
+}
+@media (max-width: 700px) {
+  .panel-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media print {
+  .theme-toggle,
+  .install-bar,
+  .panel-head .btn {
+    display: none !important;
+  }
+}
+
+/* جعبهٔ توضیح دمو */
+.demo-note {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-top: 1.4rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: rgba(227, 161, 54, 0.07);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+.demo-note svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--terra);
+}
+.demo-note code {
+  background: var(--cream-2);
+  border-radius: 5px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.78rem;
+  direction: ltr;
+  display: inline-block;
+}

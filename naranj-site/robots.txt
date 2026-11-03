@@ -1,0 +1,7 @@
+# باغ نارنج
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /api/
+
+Sitemap: https://baghenaranj.example/sitemap.xml

@@ -1,8 +1,19 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.className = "js";
+      try {
+        var saved = localStorage.getItem("naranj-theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          d.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>گالری تصاویر | باغ نارنج</title>
   <meta name="description" content="تصاویر حیاط، سالن سنتی، آشپزخانه و غذاهای باغ نارنج — عکس‌های واقعی از روزهای معمولی رستوران.">
   <meta name="theme-color" content="#fbf3e6">
@@ -12,9 +23,12 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:title" content="گالری تصاویر | باغ نارنج">
   <meta property="og:description" content="تصاویر حیاط، سالن سنتی، آشپزخانه و غذاهای باغ نارنج — عکس‌های واقعی از روزهای معمولی رستوران.">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image" content="https://baghenaranj.example/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="format-detection" content="telephone=no">
   <link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   
@@ -27,7 +41,7 @@
     "description": "کافه‌رستوران سنتی ایرانی با غذاهای خانگی، حیاط نارنج و چای سنتی.",
     "servesCuisine": "Persian",
     "priceRange": "$$",
-    "image": "assets/img/hero.jpg",
+    "image": "https://baghenaranj.example/assets/img/hero.webp",
     "telephone": "+982188776655",
     "address": {
       "@type": "PostalAddress",
@@ -78,6 +92,14 @@
           رزرو میز
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
         </a>
+        <button class="theme-toggle" type="button" aria-label="تغییر حالت روز و شب" aria-pressed="false">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8Z"/>
+          </svg>
+        </button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="باز کردن منو">
           <span></span><span></span><span></span>
         </button>
@@ -94,6 +116,7 @@
     <a href="downloads.html">دانلودها <span>کارت ویزیت</span></a>
     <a href="contact.html">تماس و رزرو <span>نشانی و ساعت</span></a>
     <a class="btn btn--terra" href="contact.html#reserve">رزرو میز</a>
+    <button class="btn btn--ghost" type="button" data-theme-toggle>حالت روز / شب</button>
   </div>
 
   <main id="main">
@@ -278,7 +301,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© <span data-year>۱۴۰۴</span> باغ نارنج — همهٔ حقوق محفوظ است.</p>
+        <p>© ۱۴۰۴ باغ نارنج — همهٔ حقوق محفوظ است.</p>
         <p><a href="#">قواعد رزرو</a> · <a href="#">حریم خصوصی</a> · <a href="contact.html">تماس با ما</a></p>
       </div>
     </div>
@@ -289,7 +312,9 @@
   </button>
 
   <script src="assets/js/lenis.min.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/enhance.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
 </body>
 </html>

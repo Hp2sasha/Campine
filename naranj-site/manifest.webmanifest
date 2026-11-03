@@ -1,0 +1,24 @@
+{
+  "name": "باغ نارنج — کافه‌رستوران سنتی",
+  "short_name": "باغ نارنج",
+  "description": "منو، گالری و رزرو میز کافه‌رستوران سنتی باغ نارنج در تهران.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbf3e6",
+  "theme_color": "#10403e",
+  "categories": ["food", "travel", "lifestyle"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "منو", "url": "./menu.html" },
+    { "name": "رزرو میز", "url": "./contact.html#reserve" },
+    { "name": "کارتابل رزومه", "url": "./careers.html" }
+  ]
+}

@@ -1,8 +1,19 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.className = "js";
+      try {
+        var saved = localStorage.getItem("naranj-theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          d.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>باغ نارنج | کافه‌رستوران سنتی ایرانی در تهران</title>
   <meta name="description" content="کافه‌رستوران سنتی باغ نارنج: غذای خانگی ایرانی با برنج ایرانی و زعفران قائنات، حیاط نارنج، چای هیزمی و رزرو آنلاین میز در خیابان ولیعصر تهران.">
   <meta name="theme-color" content="#fbf3e6">
@@ -12,9 +23,12 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:title" content="باغ نارنج | کافه‌رستوران سنتی ایرانی در تهران">
   <meta property="og:description" content="کافه‌رستوران سنتی باغ نارنج: غذای خانگی ایرانی با برنج ایرانی و زعفران قائنات، حیاط نارنج، چای هیزمی و رزرو آنلاین میز در خیابان ولیعصر تهران.">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image" content="https://baghenaranj.example/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="format-detection" content="telephone=no">
   <link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
@@ -27,7 +41,7 @@
     "description": "کافه‌رستوران سنتی ایرانی با غذاهای خانگی، حیاط نارنج و چای سنتی.",
     "servesCuisine": "Persian",
     "priceRange": "$$",
-    "image": "assets/img/hero.jpg",
+    "image": "https://baghenaranj.example/assets/img/hero.webp",
     "telephone": "+982188776655",
     "address": {
       "@type": "PostalAddress",
@@ -78,6 +92,14 @@
           رزرو میز
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
         </a>
+        <button class="theme-toggle" type="button" aria-label="تغییر حالت روز و شب" aria-pressed="false">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8Z"/>
+          </svg>
+        </button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="باز کردن منو">
           <span></span><span></span><span></span>
         </button>
@@ -94,6 +116,7 @@
     <a href="downloads.html">دانلودها <span>کارت ویزیت</span></a>
     <a href="contact.html">تماس و رزرو <span>نشانی و ساعت</span></a>
     <a class="btn btn--terra" href="contact.html#reserve">رزرو میز</a>
+    <button class="btn btn--ghost" type="button" data-theme-toggle>حالت روز / شب</button>
   </div>
 
   <main id="main">
@@ -196,16 +219,16 @@
           <div class="booker__section">
             <div class="booker__label">۱. روز <b>۱۰ روز آینده</b></div>
             <div class="days" role="group" aria-label="انتخاب روز">
-              <button type="button" class="day" data-fa="امروز" data-busy="20:30,21:00" aria-pressed="true"><b>امروز</b><small>۳ آبان</small></button>
-              <button type="button" class="day" data-fa="فردا" data-busy="19:00" aria-pressed="false"><b>فردا</b><small>۴ آبان</small></button>
-              <button type="button" class="day" data-fa="شنبه" data-busy="" aria-pressed="false"><b>شنبه</b><small>۵ آبان</small></button>
-              <button type="button" class="day" data-fa="یک‌شنبه" data-busy="13:00,13:30" aria-pressed="false"><b>یک‌شنبه</b><small>۶ آبان</small></button>
-              <button type="button" class="day" data-fa="دوشنبه" data-busy="" aria-pressed="false"><b>دوشنبه</b><small>۷ آبان</small></button>
-              <button type="button" class="day" data-fa="سه‌شنبه" data-busy="21:00,21:30" aria-pressed="false"><b>سه‌شنبه</b><small>۸ آبان</small></button>
-              <button type="button" class="day" data-fa="چهارشنبه" data-busy="" aria-pressed="false"><b>چهارشنبه</b><small>۹ آبان</small></button>
-              <button type="button" class="day" data-fa="پنجشنبه" data-busy="19:30,20:00,20:30" aria-pressed="false"><b>پنجشنبه</b><small>۱۰ آبان</small></button>
-              <button type="button" class="day" data-fa="جمعه" data-busy="13:00,13:30,14:00" aria-pressed="false"><b>جمعه</b><small>۱۱ آبان</small></button>
-              <button type="button" class="day" data-fa="شنبه بعد" data-busy="" aria-pressed="false"><b>شنبه</b><small>۱۲ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-25" data-fa="امروز" data-busy="20:30,21:00" aria-pressed="true"><b>امروز</b><small>۳ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-26" data-fa="فردا" data-busy="19:00" aria-pressed="false"><b>فردا</b><small>۴ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-27" data-fa="شنبه" data-busy="" aria-pressed="false"><b>شنبه</b><small>۵ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-28" data-fa="یک‌شنبه" data-busy="13:00,13:30" aria-pressed="false"><b>یک‌شنبه</b><small>۶ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-29" data-fa="دوشنبه" data-busy="" aria-pressed="false"><b>دوشنبه</b><small>۷ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-30" data-fa="سه‌شنبه" data-busy="21:00,21:30" aria-pressed="false"><b>سه‌شنبه</b><small>۸ آبان</small></button>
+              <button type="button" class="day" data-date="2026-10-31" data-fa="چهارشنبه" data-busy="" aria-pressed="false"><b>چهارشنبه</b><small>۹ آبان</small></button>
+              <button type="button" class="day" data-date="2026-11-01" data-fa="پنجشنبه" data-busy="19:30,20:00,20:30" aria-pressed="false"><b>پنجشنبه</b><small>۱۰ آبان</small></button>
+              <button type="button" class="day" data-date="2026-11-02" data-fa="جمعه" data-busy="13:00,13:30,14:00" aria-pressed="false"><b>جمعه</b><small>۱۱ آبان</small></button>
+              <button type="button" class="day" data-date="2026-11-03" data-fa="شنبه بعد" data-busy="" aria-pressed="false"><b>شنبه</b><small>۱۲ آبان</small></button>
             </div>
           </div>
 
@@ -235,7 +258,7 @@
           </div>
 
           <div class="booker__foot">
-            <p class="booker__result is-empty" aria-live="polite">
+            <p class="booker__result is-empty" id="booker-summary" aria-live="polite">
               <span>روز و ساعت را انتخاب کنید تا خلاصهٔ رزرو را ببینید.</span>
             </p>
             <a class="btn btn--terra" data-booker-cta href="contact.html#reserve">ادامهٔ رزرو</a>
@@ -593,7 +616,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© <span data-year>۱۴۰۴</span> باغ نارنج — همهٔ حقوق محفوظ است.</p>
+        <p>© ۱۴۰۴ باغ نارنج — همهٔ حقوق محفوظ است.</p>
         <p><a href="#">قواعد رزرو</a> · <a href="#">حریم خصوصی</a> · <a href="contact.html">تماس با ما</a></p>
       </div>
     </div>
@@ -604,7 +627,9 @@
   </button>
 
   <script src="assets/js/lenis.min.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/enhance.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
 </body>
 </html>

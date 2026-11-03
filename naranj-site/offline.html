@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آفلاین | باغ نارنج</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center;
+      background: #fbf3e6; color: #25190f; text-align: center; padding: 2rem 1.25rem;
+      font-family: system-ui, "Segoe UI", Tahoma, sans-serif; line-height: 1.9;
+    }
+    .card { max-width: 460px; }
+    .dot {
+      width: 76px; height: 76px; margin: 0 auto 1.4rem; border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #ffd27a, #e3a136 52%, #b87323);
+      box-shadow: 0 20px 50px -24px rgba(120, 70, 10, .8);
+      animation: bob 3s ease-in-out infinite alternate;
+    }
+    @keyframes bob { to { transform: translateY(-8px) scale(1.03); } }
+    h1 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0 0 .6rem; }
+    p { margin: 0 0 1.6rem; color: #6a5747; }
+    a {
+      display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
+      background: #b8492a; color: #fff8ef; text-decoration: none; font-weight: 700;
+    }
+    small { display: block; margin-top: 1.6rem; color: #97826d; font-size: .78rem; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #14100c; color: #f6ece0; }
+      p { color: #c3b3a3; }
+      small { color: #96857a; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="dot" aria-hidden="true"></div>
+    <h1>فعلاً به اینترنت وصل نیستید</h1>
+    <p>صفحه‌های دیده‌شده از حافظهٔ گوشی باز می‌شوند، اما این صفحه هنوز ذخیره نشده است. اتصال را بررسی کنید و دوباره تلاش کنید.</p>
+    <a href="./index.html">تلاش دوباره</a>
+    <small>باغ نارنج · baghenaranj.ir</small>
+  </div>
+</body>
+</html>
