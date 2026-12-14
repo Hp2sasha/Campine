@@ -60,21 +60,25 @@
 
 ## 🚀 اجرا
 
-> اگر شبکه‌تان به `binaries.prisma.sh` دسترسی ندارد، بخش
-> [اجرا بدون موتور بومی Prisma](docs/RUN-WITHOUT-PRISMA-ENGINE.md) را ببینید.
+راهنمای کامل و گام‌به‌گام: **[docs/RUN-LOCAL.md](docs/RUN-LOCAL.md)**
 
 ```bash
-# 1. نصب وابستگی‌ها
-npm install
-
-# 2. ساخت دیتابیس + داده‌های نمونه
-npm run db:reset
-
-# 3. اجرای سرور
-npm run dev          # توسعه — http://localhost:3000
-# یا
-npm run build && npm run start   # تولید
+cp .env.example .env    # 1. ساخت فایل تنظیمات
+npm install             # 2. نصب وابستگی‌ها (+ تولید کلاینت Prisma)
+npm run db:reset        # 3. دیتابیس + داده‌های نمونه
+npm run dev             # 4. اجرا → http://localhost:3000
 ```
+
+> برای امکانات «کد تخفیف» و «امتیازدهی سفر»، دو اسکریپت زیر هم لازم است:
+> ```bash
+> npm run db:migrate:coupons
+> npm run db:seed:demo
+> ```
+
+- اگر پورت ۳۰۰۰ اشغال بود: `npm run dev -- -p 3001`
+- اگر شبکه‌تان به `binaries.prisma.sh` دسترسی ندارد، `npm install` خودش
+  مسیر جایگزین را انتخاب می‌کند — جزئیات در
+  [docs/RUN-WITHOUT-PRISMA-ENGINE.md](docs/RUN-WITHOUT-PRISMA-ENGINE.md)
 
 ## 🔑 ورود آزمایشی (با شماره موبایل + کد پیامکی)
 

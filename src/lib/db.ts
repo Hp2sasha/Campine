@@ -51,16 +51,26 @@ function resolveDbUrl() {
  * با موتور بومی خودش استفاده می‌شود.
  */
 function isOfflineWasmClient() {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const fs = require("node:fs");
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const path = require("node:path");
-    const pkg = require.resolve(".prisma/client/package.json");
-    return fs.existsSync(path.join(path.dirname(pkg), ".offline-wasm"));
-  } catch {
-    return false;
-  }
+  // در محیط باندل‌شدهٔ Next (webpack) مسیرهای require.resolve قابلاعتماد نیستند،
+  // پس با مسیرهای مطلقِ رایج چک می‌کنیم.
+  const fs = require("node:fs") as typeof import("node:fs");
+  const nodePath = require("node:path") as typeof import("node:path");
+  const candidates = [
+    nodePath.join(process.cwd(), "node_modules/.prisma/client"),
+    nodePath.resolve("./node_modules/.prisma/client"),
+    nodePath.resolve(__dirname, "../node_modules/.prisma/client"),
+    nodePath.resolve(__dirname, "../../node_modules/.prisma/client"),
+  ];
+  return candidates.some((dir) => {
+    try {
+      return (
+        fs.existsSync(nodePath.join(dir, ".offline-wasm")) ||
+        fs.existsSync(nodePath.join(dir, "query_engine_bg.wasm"))
+      );
+    } catch {
+      return false;
+    }
+  });
 }
 
 function createPrisma(): PrismaClient {
@@ -97,7 +107,8 @@ function createPrisma(): PrismaClient {
     if (patch.client) patch.client = client;
 
     return new PrismaClient({ adapter } as never);
-  } catch {
+  } catch (e) {
+    console.error("[db] offline adapter failed, falling back to native client:", (e as Error).message);
     return new PrismaClient();
   }
 }
