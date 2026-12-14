@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
+import { checkCoupon } from "@/lib/coupons";
 
 function code(prefix: string) {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}${Math.random()
@@ -160,4 +161,61 @@ export async function cancelBookingAction(formData: FormData) {
   revalidatePath("/panel/bookings");
   revalidatePath("/panel/leader/requests");
   redirect(`${back}?cancelled=${id}`);
+}
+
+/* ------------------------------------------------------------------ */
+/* کد تخفیف روی رزرو                                                    */
+/* ------------------------------------------------------------------ */
+
+function parseAmount(raw: unknown) {
+  const n = Number(String(raw ?? "").replace(/[^\d]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
+/**
+ * اعمال یا حذف کد تخفیف روی یک رزروِ تأییدشده.
+ * مبلغ تخفیف روی خود رزرو ذخیره می‌شود تا در مرحلهٔ پرداخت دوباره محاسبه شود.
+ */
+export async function applyCouponAction(formData: FormData) {
+  const user = await requireUser();
+  const id = Number(str(formData, "id"));
+  const codeRaw = str(formData, "code");
+  const back = str(formData, "back") || `/panel/bookings/${id}`;
+
+  const booking = await db.booking.findUnique({
+    where: { id },
+    include: { trip: true },
+  });
+  if (!booking || booking.passengerId !== user.id) {
+    redirect(`${back}?coupon=notfound`);
+  }
+  if (!["pending", "approved"].includes(booking.status)) {
+    redirect(`${back}?coupon=locked`);
+  }
+
+  // حذف کد
+  if (!codeRaw) {
+    await db.booking.update({
+      where: { id },
+      data: { couponCode: null, discount: 0 },
+    });
+    revalidatePath(`/panel/bookings/${id}`);
+    redirect(`${back}?coupon=removed`);
+  }
+
+  const amount = booking.trip.price * booking.seats;
+  const check = await checkCoupon({ code: codeRaw, userId: user.id, amount, bookingId: id });
+
+  if (!check.ok) {
+    await db.booking.update({ where: { id }, data: { couponCode: null, discount: 0 } });
+    revalidatePath(`/panel/bookings/${id}`);
+    redirect(`${back}?coupon=${check.error}`);
+  }
+
+  await db.booking.update({
+    where: { id },
+    data: { couponCode: check.coupon.code, discount: check.discount },
+  });
+  revalidatePath(`/panel/bookings/${id}`);
+  redirect(`${back}?coupon=applied`);
 }

@@ -60,6 +60,7 @@ export default async function PanelOverview() {
             { href: "/panel/admin/trips", label: dict.panel.adminTrips },
             { href: "/panel/admin/bookings", label: dict.panel.adminBookings },
             { href: "/panel/admin/users", label: dict.panel.adminUsers },
+            { href: "/panel/admin/coupons", label: dict.couponsAdmin.title },
           ].map((l) => (
             <Link
               key={l.href}
@@ -162,11 +163,32 @@ export default async function PanelOverview() {
       </>
     );
   } else {
-    const [myBookings, paidCount, pendingCount] = await Promise.all([
-      db.booking.count({ where: { passengerId: user.id } }),
-      db.booking.count({ where: { passengerId: user.id, status: { in: ["paid", "completed"] } } }),
-      db.booking.count({ where: { passengerId: user.id, status: "pending" } }),
-    ]);
+    const now = new Date();
+    const [myBookings, paidCount, pendingCount, completedCount, pendingRatings] =
+      await Promise.all([
+        db.booking.count({ where: { passengerId: user.id } }),
+        db.booking.count({
+          where: { passengerId: user.id, status: { in: ["paid", "completed"] } },
+        }),
+        db.booking.count({ where: { passengerId: user.id, status: "pending" } }),
+        db.booking.count({
+          where: {
+            passengerId: user.id,
+            status: { in: ["paid", "completed"] },
+            trip: { endDate: { lt: now } },
+          },
+        }),
+        db.booking.count({
+          where: {
+            passengerId: user.id,
+            status: { in: ["paid", "completed"] },
+            trip: {
+              endDate: { lt: now },
+              tripReviews: { none: { passengerId: user.id } },
+            },
+          },
+        }),
+      ]);
 
     const recent = await db.booking.findMany({
       where: { passengerId: user.id },
@@ -177,10 +199,35 @@ export default async function PanelOverview() {
 
     content = (
       <>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label={dict.panel.myBookings} value={myBookings} accent="brand" />
           <StatCard label={dict.statuses.booking.paid} value={paidCount} accent="blue" />
           <StatCard label={dict.panel.pendingRequests} value={pendingCount} accent="amber" />
+          <StatCard label={dict.history.totalTrips} value={completedCount} accent="violet" />
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Link
+            href="/panel/history"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-brand-300"
+          >
+            <div className="text-sm font-bold text-slate-800">🧭 {dict.history.title}</div>
+            <p className="mt-1 text-xs text-slate-500">{dict.history.sub}</p>
+          </Link>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <div className="text-sm font-bold text-amber-900">
+              ⭐ {dict.history.pendingReview}: {pendingRatings}
+            </div>
+            <p className="mt-1 text-xs text-amber-700">{dict.rate.sub}</p>
+            {pendingRatings > 0 && (
+              <Link
+                href="/panel/history"
+                className="mt-3 inline-flex rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white"
+              >
+                {dict.history.rateNow} →
+              </Link>
+            )}
+          </div>
         </div>
 
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white shadow-card">

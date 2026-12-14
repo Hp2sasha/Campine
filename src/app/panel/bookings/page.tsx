@@ -7,6 +7,7 @@ import PanelShell from "@/components/PanelShell";
 import Alert from "@/components/Alert";
 import StatusBadge, { bookingStatusTone } from "@/components/StatusBadge";
 import { cancelBookingAction } from "@/lib/actions/bookings";
+import { bookingTotals } from "@/lib/coupons";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +61,14 @@ export default async function MyBookingsPage({
       ) : (
         <div className="space-y-4">
           {bookings.map((b) => {
-            const amount = b.trip.price * b.seats;
+            const totals = bookingTotals({
+              unitPrice: b.trip.price,
+              seats: b.seats,
+              discount: b.discount,
+            });
+            const tripEnded =
+              b.trip.endDate.getTime() < Date.now() || b.trip.status === "completed";
+            const canRate = tripEnded && ["paid", "completed"].includes(b.status);
             return (
               <div
                 key={b.id}
@@ -94,8 +102,18 @@ export default async function MyBookingsPage({
                         {formatDate(b.trip.startDate, locale)} — {formatDate(b.trip.endDate, locale)} ·{" "}
                         {dict.common.seats}: {b.seats}
                       </div>
-                      <div className="mt-1 text-sm font-bold text-brand-700">
-                        {formatToman(amount, locale)}
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-sm font-bold text-brand-700">
+                        {formatToman(totals.amount, locale)}
+                        {totals.discount > 0 && (
+                          <>
+                            <span className="text-xs font-normal text-slate-400 line-through">
+                              {formatToman(totals.original, locale)}
+                            </span>
+                            <span className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-bold text-green-700">
+                              {b.couponCode} · −{formatToman(totals.discount, locale)}
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -143,6 +161,14 @@ export default async function MyBookingsPage({
                           className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100"
                         >
                           🖨 {dict.booking.invoice}
+                        </Link>
+                      )}
+                      {canRate && (
+                        <Link
+                          href={`/panel/bookings/${b.id}/review`}
+                          className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 transition hover:bg-amber-100"
+                        >
+                          ⭐ {dict.history.rateNow}
                         </Link>
                       )}
                     </div>

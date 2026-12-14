@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
@@ -24,6 +25,9 @@ model User {
   trips              Trip[]             @relation("LeaderTrips")
   bookings           Booking[]
   cooperationRequest CooperationRequest?
+  tripReviews        TripReview[]       @relation("TripReviews")
+  redemptions        CouponRedemption[] @relation("CouponRedemptions")
+  couponsCreated     Coupon[]           @relation("CouponsCreated")
   leaderReviews      LeaderReview[]     @relation("LeaderReviews")
   passengerReviews   LeaderReview[]     @relation("PassengerReviews")
 }
@@ -57,6 +61,7 @@ model Trip {
   leader        User      @relation("LeaderTrips", fields: [leaderId], references: [id])
   bookings      Booking[]
   reviews       LeaderReview[]
+  tripReviews   TripReview[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -67,6 +72,8 @@ model Booking {
   seats       Int       @default(1)
   note        String?
   leaderNote  String?
+  couponCode  String? // کد تخفیف استفاده‌شده (اسنپ‌شات متنی)
+  discount    Int     @default(0) // مبلغ تخفیف به تومان
   // pending -> approved -> paid -> completed
   //        \-> rejected | cancelled
   status      String    @default("pending")
@@ -75,6 +82,7 @@ model Booking {
   passengerId Int
   passenger   User      @relation(fields: [passengerId], references: [id])
   payment     Payment?
+  redemptions CouponRedemption[]
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 }
@@ -83,7 +91,10 @@ model Payment {
   id        Int       @id @default(autoincrement())
   bookingId Int       @unique
   booking   Booking   @relation(fields: [bookingId], references: [id])
-  amount    Int
+  amount    Int // مبلغ نهایی پرداخت‌شده
+  originalAmount Int      @default(0) // مبلغ پیش از تخفیف
+  discount  Int           @default(0)
+  couponCode String?
   authority String?
   refId     String?
   status    String    @default("initiated") // initiated | paid | failed
@@ -118,6 +129,59 @@ model CooperationRequest {
 
   userId Int?   @unique
   user   User?   @relation(fields: [userId], references: [id])
+}
+
+model Coupon {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique // با حروف بزرگ ذخیره می‌شود
+  title       String
+  description String?
+  type        String    @default("percent") // percent | amount
+  value       Int // درصد (1..100) یا مبلغ به تومان
+  maxDiscount Int? // سقف تخفیف برای نوع درصدی
+  minAmount   Int       @default(0) // حداقل مبلغ سبد
+  maxUses     Int       @default(0) // 0 = نامحدود
+  usedCount   Int       @default(0)
+  perUserLimit Int      @default(1) // 0 = نامحدود
+  startsAt    DateTime?
+  expiresAt   DateTime?
+  isActive    Boolean   @default(true)
+  createdById Int?
+  createdBy   User?     @relation("CouponsCreated", fields: [createdById], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  redemptions CouponRedemption[]
+
+  @@index([isActive, expiresAt])
+}
+
+model CouponRedemption {
+  id        Int      @id @default(autoincrement())
+  couponId  Int
+  coupon    Coupon   @relation(fields: [couponId], references: [id])
+  userId    Int
+  user      User     @relation("CouponRedemptions", fields: [userId], references: [id])
+  bookingId Int?
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+  amount    Int // تخفیف اعمال‌شده
+  createdAt DateTime @default(now())
+
+  @@index([couponId, userId])
+  @@unique([couponId, bookingId])
+}
+
+model TripReview {
+  id          Int       @id @default(autoincrement())
+  rating      Int // 1..5
+  comment     String? // درباره خود سفر
+  tripId      Int
+  trip        Trip      @relation(fields: [tripId], references: [id])
+  passengerId Int
+  passenger   User      @relation("TripReviews", fields: [passengerId], references: [id])
+  createdAt   DateTime  @default(now())
+
+  @@unique([tripId, passengerId])
 }
 
 model LeaderReview {

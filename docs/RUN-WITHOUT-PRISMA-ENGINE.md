@@ -149,3 +149,29 @@ npx next dev -H 0.0.0.0 -p 3001
   یا `prisma generate` از بین می‌رود؛ بهتر است به شکل یک اسکریپت post-generate نگه داشته شود.
 - اگر محیط به `binaries.prisma.sh` دسترسی داشته باشد، روش معمول
   (`npm install && npx prisma generate`) ساده‌تر و پایدارتر است؛ این سند فقط مسیر جایگزین است.
+
+## ۸) آداپتور libSQL و تراکنش‌ها (نکتهٔ مهم)
+
+کلاینت درایور libSQL را **با spread نکنید**:
+
+```ts
+// ❌ متدهای داخلی (transaction) this را از دست می‌دهند
+const client = { ...base, execute: (s) => base.execute(s) };
+// → TypeError: this.client.transaction is not a function
+```
+
+یک آبجکت با متدهای صریح بدهید که هر متد به `base` بسته باشد
+(نمونهٔ کامل در `src/lib/db.ts`). همچنین بعد از تغییر `db.ts`، سرور dev را
+ری‌استارت کنید؛ کلاینت در `globalThis` کش می‌شود و hot-reload آن را عوض نمی‌کند.
+
+## ۹) مهاجرت اسکیما بدون `prisma migrate`
+
+برای افزودن جدول/ستون در همین وضعیت، SQL را دستی بنویسید و با یک اسکریپت
+روی SQLite اجرا کنید:
+
+```bash
+node scripts/migrate-coupons-reviews.js   # npm run db:migrate:coupons
+```
+
+نمونهٔ آماده: `prisma/migrations/20260101_coupons_and_reviews/migration.sql`
+(طرح ویژه، کد تخفیف، نظرسنجی سفر). اسکریپت idempotent است.

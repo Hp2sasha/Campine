@@ -1,7 +1,26 @@
-node_modules
-.next
-out
+# Dependencies
+node_modules/
+# Next.js
+.next/
+out/
+build/
+dist/
 *.log
+*.tsbuildinfo
+
+# Local env
+.env
 .env.local
-prisma/dev.db
+.env*.local
+
+# SQLite journals (dev.db is tracked for the demo)
 prisma/dev.db-journal
+prisma/dev.db-wal
+prisma/dev.db-shm
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Arena session artifacts
+.arena/

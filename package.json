@@ -7,10 +7,13 @@
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate || node scripts/generate-client-offline.js",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:reset": "prisma db push --force-reset && npm run db:seed"
+    "db:reset": "prisma db push --force-reset && npm run db:seed",
+    "db:migrate:coupons": "node scripts/migrate-coupons-reviews.js",
+    "db:seed:demo": "node scripts/seed-demo-coupons.js",
+    "prisma:client:offline": "node scripts/generate-client-offline.js"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",

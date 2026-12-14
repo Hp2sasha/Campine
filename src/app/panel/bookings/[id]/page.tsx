@@ -7,8 +7,8 @@ import { formatDate, formatDateTime, formatToman, tripDays } from "@/lib/format"
 import PanelShell from "@/components/PanelShell";
 import PrintButton from "@/components/PrintButton";
 import StatusBadge, { bookingStatusTone } from "@/components/StatusBadge";
-import { cancelBookingAction } from "@/lib/actions/bookings";
-import { submitLeaderReviewAction } from "@/lib/actions/reviews";
+import { applyCouponAction, cancelBookingAction } from "@/lib/actions/bookings";
+import { bookingTotals } from "@/lib/coupons";
 
 export const dynamic = "force-dynamic";
 
@@ -41,14 +41,24 @@ export default async function BookingDetailPage({
   const isAdmin = user.role === "admin";
   if (!isOwner && !isLeader && !isAdmin) notFound();
 
-  const amount = booking.trip.price * booking.seats;
   const trip = booking.trip;
+  const totals = bookingTotals({
+    unitPrice: trip.price,
+    seats: booking.seats,
+    discount: booking.discount,
+  });
+  const canEditCoupon = isOwner && ["pending", "approved"].includes(booking.status);
 
   const tripEnded = trip.endDate.getTime() < Date.now();
-  const canReview =
-    isOwner && tripEnded && ["paid", "completed"].includes(booking.status);
   const myReview = isOwner
     ? await db.leaderReview.findUnique({
+        where: {
+          tripId_passengerId: { tripId: trip.id, passengerId: user.id },
+        },
+      })
+    : null;
+  const myTripReview = isOwner
+    ? await db.tripReview.findUnique({
         where: {
           tripId_passengerId: { tripId: trip.id, passengerId: user.id },
         },
@@ -100,7 +110,16 @@ export default async function BookingDetailPage({
             <Row k={dict.trip.tripCode} v={trip.code} dir="ltr" />
             <Row k={dict.common.seats} v={String(booking.seats)} />
             <Row k={dict.payment.unitPrice} v={formatToman(trip.price, locale)} />
-            <Row k={dict.booking.totalAmount} v={formatToman(amount, locale)} />
+            {totals.discount > 0 && (
+              <>
+                <Row k={dict.coupon.original} v={formatToman(totals.original, locale)} />
+                <Row
+                  k={`${dict.coupon.discount}${booking.couponCode ? ` (${booking.couponCode})` : ""}`}
+                  v={`− ${formatToman(totals.discount, locale)}`}
+                />
+              </>
+            )}
+            <Row k={dict.booking.totalAmount} v={formatToman(totals.amount, locale)} />
             <Row k={dict.common.createdAt} v={formatDateTime(booking.createdAt, locale)} />
             <Row
               k={dict.booking.paidAt}
@@ -143,75 +162,125 @@ export default async function BookingDetailPage({
           </p>
         </div>
 
-        {/* Leader review (survey) */}
+        {/* Rating: separate scores for the trip and the leader */}
         {isOwner && tripEnded && ["paid", "completed"].includes(booking.status) && (
           <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
-            <h3 className="text-lg font-extrabold text-slate-900">{dict.review.title}</h3>
-            <p className="mt-1 text-sm text-slate-500">{dict.review.sub}</p>
-
-            {searchParams.reviewed && (
-              <div className="mt-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
-                {dict.review.done}
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-extrabold text-slate-900">{dict.rate.title}</h3>
+                <p className="mt-1 text-sm text-slate-500">{dict.rate.sub}</p>
               </div>
-            )}
+              <Link
+                href={`/panel/bookings/${booking.id}/review`}
+                className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
+              >
+                ⭐ {myReview || myTripReview ? dict.rate.edit : dict.rate.submit}
+              </Link>
+            </div>
 
-            {myReview ? (
-              <div className="mt-4 rounded-2xl bg-slate-50 p-4">
-                <div className="text-xs font-semibold text-slate-500">{dict.review.yourRating}</div>
-                <div className="mt-1 text-xl text-amber-500">
-                  {"★".repeat(myReview.rating)}
-                  {"☆".repeat(5 - myReview.rating)}
-                  <span className="ms-2 text-sm font-bold text-slate-700">
-                    {myReview.rating}/5
-                  </span>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <div className="text-xs font-semibold text-slate-500">{dict.history.tripRating}</div>
+                <div className="mt-1 text-xl text-amber-500" dir="ltr">
+                  {myTripReview
+                    ? "★".repeat(myTripReview.rating) + "☆".repeat(5 - myTripReview.rating)
+                    : dict.history.notRated}
                 </div>
-                {myReview.comment && (
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{myReview.comment}</p>
+                {myTripReview?.comment && (
+                  <p className="mt-2 text-xs leading-6 text-slate-600">{myTripReview.comment}</p>
                 )}
               </div>
-            ) : canReview ? (
-              <form action={submitLeaderReviewAction} className="mt-4 space-y-4">
-                <input type="hidden" name="bookingId" value={booking.id} />
-                <div>
-                  <div className="mb-2 text-xs font-semibold text-slate-600">
-                    {dict.review.ratingLabel}
-                  </div>
-                  <div className="flex flex-row-reverse items-center justify-end gap-1">
-                    {[5, 4, 3, 2, 1].map((n) => (
-                      <label key={n} className="cursor-pointer text-3xl leading-none">
-                        <input
-                          type="radio"
-                          name="rating"
-                          value={n}
-                          defaultChecked={n === 5}
-                          className="peer sr-only"
-                        />
-                        <span className="text-slate-300 transition peer-checked:text-amber-400 hover:text-amber-300">
-                          ★
-                        </span>
-                      </label>
-                    ))}
-                  </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <div className="text-xs font-semibold text-slate-500">{dict.history.leaderRating}</div>
+                <div className="mt-1 text-xl text-amber-500" dir="ltr">
+                  {myReview
+                    ? "★".repeat(myReview.rating) + "☆".repeat(5 - myReview.rating)
+                    : dict.history.notRated}
                 </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-600">
-                    {dict.review.commentLabel}
-                  </label>
-                  <textarea
-                    name="comment"
-                    rows={3}
-                    placeholder={dict.review.commentPh}
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-500"
-                  />
+                {myReview?.comment && (
+                  <p className="mt-2 text-xs leading-6 text-slate-600">{myReview.comment}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Coupon / discount */}
+        {canEditCoupon && (
+          <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-card print-hide">
+            <h3 className="text-lg font-extrabold text-slate-900">{dict.coupon.title}</h3>
+            <p className="mt-1 text-sm text-slate-500">{dict.coupon.sub}</p>
+
+            {searchParams.coupon === "applied" && (
+              <div className="mt-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+                {dict.coupon.applied}
+              </div>
+            )}
+            {searchParams.coupon === "removed" && (
+              <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600">
+                {dict.coupon.removed}
+              </div>
+            )}
+            {searchParams.coupon &&
+              !["applied", "removed", "locked"].includes(searchParams.coupon) && (
+                <div className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                  {
+                    dict.coupon[
+                      (searchParams.coupon as keyof typeof dict.coupon) ?? "invalid"
+                    ] ?? dict.coupon.invalid
+                  }
                 </div>
+              )}
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl bg-slate-50 px-4 py-3 text-center">
+                <div className="text-[10px] font-semibold text-slate-500">{dict.coupon.original}</div>
+                <div className="mt-1 text-sm font-bold text-slate-700">
+                  {formatToman(totals.original, locale)}
+                </div>
+              </div>
+              <div className="rounded-xl bg-green-50 px-4 py-3 text-center">
+                <div className="text-[10px] font-semibold text-green-700">{dict.coupon.discount}</div>
+                <div className="mt-1 text-sm font-bold text-green-700">
+                  {formatToman(totals.discount, locale)}
+                </div>
+              </div>
+              <div className="rounded-xl bg-brand-50 px-4 py-3 text-center">
+                <div className="text-[10px] font-semibold text-brand-700">{dict.coupon.payable}</div>
+                <div className="mt-1 text-sm font-bold text-brand-700">
+                  {formatToman(totals.amount, locale)}
+                </div>
+              </div>
+            </div>
+
+            <form action={applyCouponAction} className="mt-4 flex flex-wrap gap-2">
+              <input type="hidden" name="id" value={booking.id} />
+              <input type="hidden" name="back" value={`/panel/bookings/${booking.id}`} />
+              <input
+                name="code"
+                defaultValue={booking.couponCode ?? ""}
+                placeholder={dict.coupon.placeholder}
+                dir="ltr"
+                className="min-w-[180px] flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold tracking-wider outline-none focus:border-brand-500"
+              />
+              <button
+                type="submit"
+                className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+              >
+                {dict.coupon.apply}
+              </button>
+              {booking.couponCode && (
                 <button
                   type="submit"
-                  className="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
+                  name="code"
+                  value=""
+                  className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50"
                 >
-                  {dict.review.submit}
+                  {dict.coupon.remove}
                 </button>
-              </form>
-            ) : null}
+              )}
+            </form>
+            <p className="mt-2 text-[11px] text-slate-400">{dict.coupon.appliedNote}</p>
           </div>
         )}
 

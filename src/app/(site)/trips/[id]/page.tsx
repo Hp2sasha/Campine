@@ -86,6 +86,22 @@ export default async function TripDetailPage({
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const [tripRatingAgg, tripReviewsPublic] = await Promise.all([
+    db.tripReview.aggregate({
+      where: { tripId: trip.id },
+      _avg: { rating: true },
+      _count: { rating: true },
+    }),
+    db.tripReview.findMany({
+      where: { tripId: trip.id },
+      include: { passenger: { select: { name: true } } },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+    }),
+  ]);
+  const tripRatingAvg = Math.round((tripRatingAgg._avg.rating ?? 0) * 10) / 10;
+  const tripRatingCount = tripRatingAgg._count.rating ?? 0;
+
   const leaderPublished = await db.trip.count({
     where: { leaderId: trip.leaderId, status: "published", leaderBanned: false },
   });
@@ -146,6 +162,16 @@ export default async function TripDetailPage({
             {title}
           </h1>
           <div className="mt-2 text-sm font-semibold text-brand-700">📍 {destination}</div>
+          {tripRatingCount > 0 && (
+            <div className="mt-2 flex items-center gap-2 text-xs font-bold text-slate-600">
+              <span className="text-amber-500" dir="ltr">
+                ★ {tripRatingAvg}
+              </span>
+              <span className="text-slate-400">
+                ({tripRatingCount} {dict.leaders.reviewsCount})
+              </span>
+            </div>
+          )}
 
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex items-center justify-between">
@@ -340,6 +366,52 @@ export default async function TripDetailPage({
           </Link>
         </aside>
       </div>
+
+      {/* امتیاز و نظرات مسافران دربارهٔ خودِ سفر */}
+      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <h2 className="text-lg font-extrabold text-slate-900">
+            {dict.history.tripAvg}: {dict.rate.tripSection}
+          </h2>
+          {tripRatingCount > 0 ? (
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
+              <span className="text-amber-500" dir="ltr">
+                {"★".repeat(Math.round(tripRatingAvg))}
+                {"☆".repeat(5 - Math.round(tripRatingAvg))}
+              </span>
+              <span>{tripRatingAvg}/5</span>
+              <span className="text-xs font-normal text-slate-400">
+                ({tripRatingCount} {dict.leaders.reviewsCount})
+              </span>
+            </div>
+          ) : (
+            <span className="text-xs font-semibold text-slate-400">{dict.history.notRated}</span>
+          )}
+        </div>
+
+        {tripReviewsPublic.length === 0 ? (
+          <p className="mt-5 text-sm text-slate-400">{dict.leaders.reviewsEmpty}</p>
+        ) : (
+          <ul className="mt-5 space-y-4">
+            {tripReviewsPublic.map((r) => (
+              <li key={r.id} className="rounded-2xl bg-slate-50 px-5 py-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-sm font-bold text-slate-800">{r.passenger.name}</div>
+                  <div className="text-sm text-amber-500" dir="ltr">
+                    {"★".repeat(r.rating)}
+                    {"☆".repeat(5 - r.rating)}
+                  </div>
+                </div>
+                {r.comment ? (
+                  <p className="mt-2 text-sm leading-7 text-slate-600">{r.comment}</p>
+                ) : (
+                  <p className="mt-2 text-xs text-slate-400">{dict.history.noReview}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </main>
   );
 }

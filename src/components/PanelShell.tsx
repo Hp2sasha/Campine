@@ -23,6 +23,7 @@ export default function PanelShell({
   const roleItems: Record<string, { href: string; key: string; label: string }[]> = {
     passenger: [
       { href: "/panel/bookings", key: "bookings", label: dict.panel.myBookings },
+      { href: "/panel/history", key: "history", label: dict.panel.completedTrips },
     ],
     leader: [
       { href: "/panel/leader/trips", key: "trips", label: dict.panel.myTrips },
@@ -35,6 +36,7 @@ export default function PanelShell({
       { href: "/panel/admin/trips", key: "trips", label: dict.panel.adminTrips },
       { href: "/panel/admin/bookings", key: "bookings", label: dict.panel.adminBookings },
       { href: "/panel/admin/users", key: "users", label: dict.panel.adminUsers },
+      { href: "/panel/admin/coupons", key: "coupons", label: dict.couponsAdmin.title },
       { href: "/panel/admin/cooperation", key: "cooperation", label: dict.coop.adminTitle },
     ],
   };
@@ -44,7 +46,10 @@ export default function PanelShell({
     ...commonItems,
     ...(roleItems[user.role] ?? []),
     ...(user.role === "leader"
-      ? [{ href: "/panel/bookings", key: "bookings", label: dict.panel.myBookings }]
+      ? [
+          { href: "/panel/bookings", key: "bookings", label: dict.panel.myBookings },
+          { href: "/panel/history", key: "history", label: dict.panel.completedTrips },
+        ]
       : []),
     ...(user.role === "admin"
       ? [{ href: "/panel/leader/trips", key: "trips", label: dict.panel.myTrips }]
