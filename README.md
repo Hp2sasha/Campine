@@ -63,17 +63,17 @@
 راهنمای کامل و گام‌به‌گام: **[docs/RUN-LOCAL.md](docs/RUN-LOCAL.md)**
 
 ```bash
-cp .env.example .env    # 1. ساخت فایل تنظیمات
-npm install             # 2. نصب وابستگی‌ها (+ تولید کلاینت Prisma)
-npm run db:reset        # 3. دیتابیس + داده‌های نمونه
-npm run dev             # 4. اجرا → http://localhost:3000
+# داخل پوشهٔ پروژه (نه C:\Windows\System32 !)
+npm install             # 1. نصب وابستگی‌ها (+ تولید کلاینت Prisma)
+npm run setup           # 2. ساخت .env + دیتابیس + دادهٔ نمونه
+npm run dev             # 3. اجرا → http://localhost:3000
 ```
 
-> برای امکانات «کد تخفیف» و «امتیازدهی سفر»، دو اسکریپت زیر هم لازم است:
-> ```bash
-> npm run db:migrate:coupons
-> npm run db:seed:demo
-> ```
+**ویندوز:** `powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1`
+یا همان سه دستور بالا در PowerShell داخل پوشهٔ پروژه.
+
+> `npm run setup` خودش جدول‌های «کد تخفیف» و «نظرسنجی سفر» را می‌سازد و دادهٔ
+> نمونه می‌ریزد. اگر فقط دیتابیس را از صفر می‌خواهید: `npm run db:reset`
 
 - اگر پورت ۳۰۰۰ اشغال بود: `npm run dev -- -p 3001`
 - اگر شبکه‌تان به `binaries.prisma.sh` دسترسی ندارد، `npm install` خودش

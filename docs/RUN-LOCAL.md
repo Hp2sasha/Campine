@@ -136,6 +136,91 @@ npm run start
 
 ---
 
+---
+
+## 🪟 اجرا روی ویندوز (PowerShell) — مهم
+
+اگر خطای زیر را دیدید:
+
+```
+cp : Cannot find path 'C:\Windows\System32\.env.example' ...
+npm error EPERM ... C:\Windows\System32\package-lock.json
+```
+
+یعنی **پروژه را دانلود نکرده‌اید و داخل پوشهٔ سیستمی ویندوز هستید.**
+`C:\Windows\System32` پوشهٔ خود ویندوز است و اجازهٔ نوشتن ندارد؛ npm هم آنجا
+`package.json` پیدا نمی‌کند. کافی است به پوشهٔ پروژه بروید.
+
+### قدم ۱ — رفتن به یک پوشهٔ کاربری
+
+```powershell
+cd $HOME\Documents
+```
+
+(پوشهٔ `Documents` یا `Desktop` — هرگز `C:\Windows\...` نه)
+
+### قدم ۲ — گرفتن پروژه
+
+اگر Git دارید:
+
+```powershell
+git clone https://github.com/Hp2sasha/Campine.git
+cd Campine
+git checkout arena/ad1160dd-campine
+```
+
+اگر Git ندارید: از صفحهٔ مخزن → **Code → Download ZIP** → فایل را در
+`Documents` از حالت فشرده خارج کنید → بعد `cd` به پوشهٔ `Campine`.
+
+### قدم ۳ — بررسی اینکه در پوشهٔ درست هستید
+
+```powershell
+dir package.json
+```
+
+باید `package.json` را ببینید. اگر خطای «پیدا نشد» داد، با `cd` به پوشهٔ پروژه بروید.
+
+### قدم ۴ — راه‌اندازی با یک دستور
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
+```
+
+این اسکریپت Node را چک می‌کند، `.env` می‌سازد، وابستگی‌ها را نصب می‌کند و
+دیتابیس نمونه را آماده می‌کند.
+
+### قدم ۵ — اجرا
+
+```powershell
+npm run dev
+```
+
+### نکتهٔ دستورها در PowerShell
+
+دستور `cp` در PowerShell معادل `Copy-Item` است و کار می‌کند — **ولی فقط وقتی
+فایل در همان پوشه باشد**. به‌جای آن می‌توانید از این استفاده کنید:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+یا حتی ساده‌تر: فایل `.env.example` را در File Explorer کپی و به `.env`
+تغییر نام دهید. (یا فقط `npm run setup` را بزنید؛ خودش این کار را می‌کند.)
+
+### ترتیب کامل دستورها (ویندوز)
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/Hp2sasha/Campine.git
+cd Campine
+git checkout arena/ad1160dd-campine
+npm install
+npm run setup
+npm run dev
+```
+
+---
+
 ## ۷) اگر به مشکل خوردید
 
 | خطا | راه‌حل |
@@ -146,13 +231,29 @@ npm run start
 | `EADDRINUSE :3000` | پورت اشغال است: `npm run dev -- -p 3001` |
 | صفحات باز می‌شوند ولی لیست خالی است | دیتابیس خالی است → `npm run db:reset` |
 | بعد از تغییر `src/lib/db.ts` رفتار عوض نشد | سرور dev را ری‌استارت کنید (کلاینت کش می‌شود) |
+| ویندوز: `EPERM ... C:\Windows\System32\package-lock.json` | در پوشهٔ سیستمی هستید → `cd $HOME\Documents\Campine` |
+| ویندوز: `cp : Cannot find path ...` | فایل `.env.example` در آن پوشه نیست → اول به پوشهٔ پروژه بروید یا `npm run setup` بزنید |
+| ویندوز: `running scripts is disabled` | `powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1` |
 
 ---
 
-## خلاصهٔ سه‌خطی
+## خلاصهٔ چهارخطی (macOS / Linux)
 
 ```bash
-cp .env.example .env
+cd مسیر/Campine
 npm install
+npm run setup      # .env + دیتابیس + دادهٔ نمونه
 npm run dev        # → http://localhost:3000
+```
+
+## خلاصه (ویندوز / PowerShell)
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/Hp2sasha/Campine.git
+cd Campine
+git checkout arena/ad1160dd-campine
+npm install
+npm run setup
+npm run dev
 ```

@@ -13,7 +13,8 @@
     "db:reset": "prisma db push --force-reset && npm run db:seed",
     "db:migrate:coupons": "node scripts/migrate-coupons-reviews.js",
     "db:seed:demo": "node scripts/seed-demo-coupons.js",
-    "prisma:client:offline": "node scripts/generate-client-offline.js"
+    "prisma:client:offline": "node scripts/generate-client-offline.js",
+    "setup": "node scripts/setup.js"
   },
   "dependencies": {
     "@libsql/client": "0.8.1",
