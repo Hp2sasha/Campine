@@ -86,6 +86,8 @@ config.engineWasm = {
     );
   }
   fs.writeFileSync(indexPath, src);
+  // نشانه: db.ts با دیدن این فایل، آداپتور libSQL را فعال می‌کند
+  fs.writeFileSync(path.join(outDir, ".offline-wasm"), "1\n");
   console.log("✔ client generated (wasm engine, no native binary) →", outDir);
 })().catch((e) => {
   console.error("✖", e.message || e);

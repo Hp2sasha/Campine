@@ -45,7 +45,28 @@ function resolveDbUrl() {
   return `file:${resolved}`;
 }
 
+/**
+ * حالت offline فقط وقتی فعال می‌شود که کلاینت با اسکریپت آفلاین ساخته شده باشد
+ * (فایل نشانه کنار کلاینت تولیدشده). در نصب عادی، همان کلاینت استاندارد Prisma
+ * با موتور بومی خودش استفاده می‌شود.
+ */
+function isOfflineWasmClient() {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const fs = require("node:fs");
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const path = require("node:path");
+    const pkg = require.resolve(".prisma/client/package.json");
+    return fs.existsSync(path.join(path.dirname(pkg), ".offline-wasm"));
+  } catch {
+    return false;
+  }
+}
+
 function createPrisma(): PrismaClient {
+  if (!isOfflineWasmClient()) {
+    return new PrismaClient();
+  }
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const { PrismaLibSQL } = require("@prisma/adapter-libsql");
